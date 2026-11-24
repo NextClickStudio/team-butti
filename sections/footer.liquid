@@ -7,11 +7,11 @@
     </div>
     <nav class="ftr__links" aria-label="{{ section.settings.menu_1.title | escape }}">
       <span class="label">{{ section.settings.menu_1.title | escape }}</span>
-      {%- for link in section.settings.menu_1.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+      {%- for link in section.settings.menu_1.links -%}{%- if link.url contains '/collections' or link.url contains '/products' or link.url contains '/cart' or link.url contains '/search' -%}{%- continue -%}{%- endif -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
     </nav>
     <nav class="ftr__links" aria-label="{{ section.settings.menu_2.title | escape }}">
       <span class="label">{{ section.settings.menu_2.title | escape }}</span>
-      {%- for link in section.settings.menu_2.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+      {%- for link in section.settings.menu_2.links -%}{%- if link.url contains '/collections' or link.url contains '/products' or link.url contains '/cart' or link.url contains '/search' -%}{%- continue -%}{%- endif -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
       {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
       {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">TikTok</a>{%- endif -%}
     </nav>

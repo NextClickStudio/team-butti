@@ -4,6 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="{{ settings.color_paper }}">
+    {%- comment -%} Shop closed (v2.6.0): no product, collection, cart or search pages; anyone landing there goes home. {%- endcomment -%}
+    {%- assign closed_tpl = false -%}
+    {%- case template.name -%}{%- when 'product', 'collection', 'list-collections', 'cart', 'search' -%}{%- assign closed_tpl = true -%}{%- endcase -%}
+    {%- if closed_tpl -%}
+      <meta name="robots" content="noindex,follow">
+      <meta http-equiv="refresh" content="0;url={{ routes.root_url }}">
+      <script>location.replace({{ routes.root_url | json }});</script>
+    {%- endif -%}
     <link rel="canonical" href="{{ canonical_url }}">
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
@@ -103,20 +111,15 @@
     {% sections 'header-group' %}
 
     <main id="main" role="main" tabindex="-1">
-      {{ content_for_layout }}
+      {%- unless closed_tpl -%}{{ content_for_layout }}{%- endunless -%}
     </main>
 
     {% sections 'footer-group' %}
 
-    {%- if settings.cart_drawer -%}
+    {%- if settings.cart_drawer and false -%}
       <div class="ov" id="ov"></div>
       {% section 'cart-drawer' %}
       <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="{{ 'products.quick_view' | t }}" aria-hidden="true" inert></div>
-    {%- endif -%}
-    {%- if settings.shop_pill and settings.shop_pill_label != blank -%}
-      {%- case template.name -%}
-        {%- when 'index', 'page' -%}{% render 'shop-pill' %}
-      {%- endcase -%}
     {%- endif -%}
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     {%- if settings.page_transitions -%}<div class="wipe" id="wipe" aria-hidden="true"><span class="d">{{ settings.badge_text | default: 'Team|Butti' | replace: '|', ' ' | escape }}</span></div>{%- endif -%}

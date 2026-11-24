@@ -91,27 +91,13 @@
         "badge_text": "TEAM BUTTI ★ CHIANNI ★ MILANO ★ MERDE ★ ",
         "button_label": "",
         "count_label": "",
-        "hint": ""
+        "hint": "",
+        "show_shop": false
       }
     },
     "tapes": {
       "type": "tapes",
       "settings": {}
-    },
-    "drop": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Drop",
-        "title_outline": "Fuck",
-        "limit": 8,
-        "link_label": "Vedi tutto il drop →",
-        "collection": "drop-fuck",
-        "archive_collection": "drop-hotmilf",
-        "archive_label": "Archivio · Drop Hotmilf",
-        "soon_kicker": "Drop",
-        "soon_title": "Fuck",
-        "soon_text": "Domenica si apre. Felpe, longsleeve, accessori: pezzi contati."
-      }
     },
     "manifesto": {
       "type": "manifesto",
@@ -308,15 +294,6 @@
             "style": "city",
             "pos": 76
           }
-        },
-        "sign-market": {
-          "type": "sign",
-          "settings": {
-            "title": "Drop",
-            "sub": "Fuck",
-            "style": "pink",
-            "pos": 93
-          }
         }
       },
       "block_order": [
@@ -324,8 +301,7 @@
         "sign-fipili",
         "sign-a1",
         "sign-mi",
-        "sign-city",
-        "sign-market"
+        "sign-city"
       ],
       "settings": {
         "kicker": "Chianni → Milano · 390 km",
@@ -465,10 +441,11 @@
       ],
       "settings": {
         "kicker": "Girato da noi · nessun attore",
-        "cta_label": "Shop il drop",
-        "cta_note": "Gratis in Italia da 100€",
+        "cta_label": "",
+        "cta_note": "",
         "length": 130,
-        "autoplay_next": 8
+        "autoplay_next": 8,
+        "scroll_hint": "Scorri giù"
       }
     },
     "crew": {
@@ -667,18 +644,6 @@
       ],
       "settings": {}
     },
-    "bin": {
-      "type": "archive-bin",
-      "disabled": true,
-      "settings": {
-        "collection": "drop-hotmilf",
-        "kicker": "Archivio",
-        "title": "Drop Hotmilf",
-        "text": "Il primo drop è finito nel cestino. Tutto sold out: apri le maglie che rivorresti.",
-        "button": "Apri l'archivio →",
-        "style": "yellow"
-      }
-    },
     "insta": {
       "type": "insta-car",
       "settings": {
@@ -692,8 +657,6 @@
     "hero",
     "reel",
     "tapes",
-    "drop",
-    "bin",
     "cadillac",
     "manifesto",
     "crew",

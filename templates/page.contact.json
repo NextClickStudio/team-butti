@@ -50,20 +50,6 @@
             "a": "<p>Hai 14 giorni dalla consegna. Scrivici con il numero d’ordine e cosa vuoi cambiare o rendere: ti mandiamo le istruzioni. Tutti i dettagli sono nella pagina <a href=\"/policies/refund-policy\">Resi e cambi</a>.</p>"
           }
         },
-        "q3": {
-          "type": "faq",
-          "settings": {
-            "q": "Che taglia prendo?",
-            "a": "<p>In ogni scheda prodotto c’è la guida taglie con le misure. Se sei a metà tra due taglie scrivici su Instagram altezza e come ti piace portarla: ti diciamo noi.</p>"
-          }
-        },
-        "q4": {
-          "type": "faq",
-          "settings": {
-            "q": "Il pezzo che volevo è sold out. Torna?",
-            "a": "<p>I drop sono a pezzi contati e di solito non tornano. Guarda l’<a href=\"/collections/drop-hotmilf\">archivio</a>: le maglie più cliccate sono quelle che rifacciamo nei prossimi drop.</p>"
-          }
-        },
         "q5": {
           "type": "faq",
           "settings": {
@@ -78,8 +64,6 @@
         "place",
         "q1",
         "q2",
-        "q3",
-        "q4",
         "q5"
       ],
       "settings": {}

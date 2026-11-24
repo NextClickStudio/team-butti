@@ -3,6 +3,7 @@
     <button class="burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="MobileMenu">{{ 'general.menu' | t }}</button>
     <nav class="nav" aria-label="{{ 'general.menu' | t }}">
       {%- for link in section.settings.menu.links -%}
+        {%- if link.url contains '/collections' or link.url contains '/products' or link.url contains '/cart' or link.url contains '/search' -%}{%- continue -%}{%- endif -%}
         {%- liquid
           assign dk = ''
           if settings.drop_a_collection != blank and link.url == settings.drop_a_collection.url
@@ -22,12 +23,11 @@
       {%- endif -%}
     </a>
     <div class="hdr__act">
-      <a href="{{ routes.search_url }}" class="hide-m">{{ 'general.search' | t }}</a>
-      <a href="{{ routes.cart_url }}" data-cart-open data-h>{{ 'header.bag' | t }}<span class="bagcount" data-cart-count>{{ cart.item_count }}</span></a>
     </div>
   </div>
   <nav class="mmenu" id="MobileMenu" aria-label="{{ 'general.menu' | t }}">
     {%- for link in section.settings.menu.links -%}
+      {%- if link.url contains '/collections' or link.url contains '/products' or link.url contains '/cart' or link.url contains '/search' -%}{%- continue -%}{%- endif -%}
       {%- liquid
           assign dk = ''
           if settings.drop_a_collection != blank and link.url == settings.drop_a_collection.url
@@ -38,7 +38,6 @@
         -%}
       <a href="{{ link.url }}"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{%- if dk == 'a' -%}{% render 'drop-title', c: settings.drop_a_collection, nav: true %}{%- elsif dk == 'b' -%}{% render 'drop-title', c: settings.drop_b_collection, nav: true %}{%- else -%}{{ link.title | escape }}{%- endif -%}</a>
     {%- endfor -%}
-    <a href="{{ routes.search_url }}"><span>→</span>{{ 'general.search' | t }}</a>
   </nav>
 </header>
 
