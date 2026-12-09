@@ -1528,3 +1528,18 @@ a:hover .dt__s,.sec__title:hover .dt__s{animation-duration:.6s}
 @keyframes lockflip{0%{transform:translateY(-38%);opacity:0}100%{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.lockmini,.lockmini__dot,.lockbig__k svg{animation:none}.lockbig__b b.lk-tick{animation:none}}
 .is-locked .card .stamp:not(.lockmini){display:none}
+
+/* ===== v2.8.1: "vedo non vedo" while the drop is locked: black and white pixel silhouettes that glitch, names redacted ===== */
+.is-locked .card__m>.flip,.is-locked .card__m>.hang{filter:url(#tb-pix) grayscale(1) brightness(.22) contrast(2.2);animation:lockpeek 6s steps(1,end) infinite;animation-delay:calc(var(--k,0) * -.9s);image-rendering:pixelated}
+.is-locked .card:nth-child(9n+1){--k:1}.is-locked .card:nth-child(9n+2){--k:4}.is-locked .card:nth-child(9n+3){--k:2}.is-locked .card:nth-child(9n+4){--k:7}.is-locked .card:nth-child(9n+5){--k:5}.is-locked .card:nth-child(9n+6){--k:3}.is-locked .card:nth-child(9n+7){--k:8}.is-locked .card:nth-child(9n+8){--k:6}.is-locked .card:nth-child(9n+9){--k:9}
+.is-locked .card:hover .card__m>.flip,.is-locked .card:hover .card__m>.hang{filter:url(#tb-pix) grayscale(1) brightness(.5) contrast(2.4);animation-play-state:paused}
+.is-locked .card__i b,.is-locked .card__i .price,.is-locked .card__i span{color:transparent!important;background:var(--ink,#111);user-select:none;display:inline-block;line-height:1;border-radius:0;pointer-events:none}
+.is-locked .card__i .price{width:4.5em}
+@keyframes lockpeek{
+  0%,60%{filter:url(#tb-pix) grayscale(1) brightness(.22) contrast(2.2)}
+  62%{filter:url(#tb-pix) grayscale(1) brightness(.75) contrast(2.6)}
+  64%{filter:url(#tb-pix) grayscale(1) brightness(.22) contrast(2.2);transform:translateX(5px)}
+  66%{filter:url(#tb-pix) grayscale(1) brightness(.6) contrast(2.6);transform:translateX(-4px)}
+  68%,100%{filter:url(#tb-pix) grayscale(1) brightness(.22) contrast(2.2);transform:none}
+}
+@media(prefers-reduced-motion:reduce){.is-locked .card__m>.flip,.is-locked .card__m>.hang{animation:none}}

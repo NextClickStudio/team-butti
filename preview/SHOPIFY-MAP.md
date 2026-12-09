@@ -332,3 +332,6 @@ Il disegno delle maglie è lo stesso file (`assets/tb-jersey.js`) usato dalla pr
 3. Logo in vettoriale.
 4. Testi definitivi (manifesto, spedizioni, resi, guida taglie).
 5. Prossime date di drop/market.
+
+## Novità v2.8 (drop bloccato)
+- Fino al 12 dicembre alle 16:20 (Impostazioni tema → "Sblocco del drop") le maglie sono visibili solo come sagome pixelate in bianco e nero con glitch, nomi e prezzi coperti, schede non apribili, carrello chiuso. Su ogni maglia c'è lo sticker countdown. Allo scadere il sito si sblocca da solo.
