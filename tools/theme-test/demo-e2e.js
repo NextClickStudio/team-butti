@@ -16,7 +16,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
     ok(!(await p.$('#loader')), `[${name}] loader: finito, la pagina si vede`);
     await p.goto(BASE + '/collections/all'); await p.goto(BASE + '/'); await p.waitForTimeout(1500);
     ok(!(await p.$('#loader')), `[${name}] loader: tornando alla home nella stessa visita non riparte`);
-    ok(await p.$$eval('.stk--img img', i => i.length === 6 && i.every(x => /tb-sticker-/.test(x.src))) && (await p.$$('[data-reel-stk]')).length === 7, `[${name}] sticker veri: 4 nel manifesto, 2 nel muro della crew, 7 a turno sul video`);
+    ok(await p.$$eval('.stk--img img', i => i.length === 6 && i.every(x => /tb-sticker-/.test(x.src))) && (await p.$$('[data-lift-stk] img')).length === 3, `[${name}] sticker veri: 4 nel manifesto, 2 nel muro della crew, 3 sulla seggiovia`);
     ok(!(await p.$('#countdown')) && !(await p.$('[data-hero-count]')), `[${name}] niente countdown in fondo né bottone countdown nella hero`);
     ok(/Shop il drop/.test(await p.textContent('.hero__top')), `[${name}] hero: bottone Shop il drop`);
     ok(/Drop/.test(await p.textContent('#shopify-section-drop .sec__title')) && /Snow/.test(await p.textContent('#shopify-section-drop .sec__title')), `[${name}] griglia: Drop Snow`);
@@ -35,10 +35,11 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
     ok((await p.$eval('[data-float] .hero__photo', i => i.src)) !== ph1, `[${name}] hero: cambiando vibe cambiano anche le maglie`);
     ok(await p.$$eval('#shopify-section-drop .card img', x => x.length) >= 8, `[${name}] griglia: foto vere dei prodotti`);
     ok(!/nextclick/i.test(await p.content()), `[${name}] nessun riferimento a NextClick nella pagina`);
-    ok((await p.$$('[data-tb=reel] [data-clip] video')).length === 5 && !(await p.$('[data-tb=reel] .reel__slot')) && !!(await p.$('[data-tb=story] video')) && !(await p.$('.vscroll__slot, .reel__slot, .pol--empty')), `[${name}] video veri: 5 clip Cadillac nel video del brand + storia, nessun segnaposto`);
-    ok(await p.$$eval('[data-tb=reel] source', s => s.every(x => /tb-snow-(snow|impennate|sottomacchina|villa|fitleo)\.mp4/.test(x.src))), `[${name}] video del brand: i clip nuovi (snowboard, impennate, Chianni)`);
+    ok((await p.$$('[data-tb=lift] [data-lift-c] video')).length === 5 && !(await p.$('[data-tb=reel]')) && !!(await p.$('[data-tb=story] video')), `[${name}] home: 5 video verticali sulla seggiovia, il vecchio reel a schermo intero non c'è più`);
+    ok(await p.$$eval('[data-tb=lift] source', s => s.length === 5 && s.every(x => /tb-snow-(snow|impennate|sottomacchina|villa|fitleo)\.mp4/.test(x.src))), `[${name}] seggiovia: i 5 video giusti`);
+    ok(await p.evaluate(() => { const ids = [...document.querySelectorAll('main > .shopify-section, main section[id]')].map(e => e.id.replace('shopify-section-', '')); const o = k => ids.findIndex(i => i === k || i.includes(k)); return o('bigvideo') >= 0 && o('bigvideo') < o('drop') && o('drop') < o('skilift') && o('skilift') < o('manifesto'); }), `[${name}] ordine: video grande, drop, seggiovia, manifesto`);
     ok(!(await p.content()).includes('SoCal') && (await p.textContent('#shopify-section-manifesto')).replace(/\s+/g, ' ').includes('Non siamo nati a Los Angeles'), `[${name}] manifesto "Non siamo nati a Los Angeles"`);
-    ok(await p.$eval('[data-tb=reel] [data-reel-cta]', a => /collections/.test(a.getAttribute('href')) && a.getBoundingClientRect().width > 100), `[${name}] video del brand: bottone "Shop il drop" sul video`);
+    ok(await p.$eval('[data-tb=lift] .lift__cta', a => a.getAttribute('href') === '/collections/drop-snow'), `[${name}] seggiovia: bottone shop`);
     ok(!(await p.$('[data-tb=trust]')), `[${name}] niente fascia gialla sotto il drop`);
     { const r = await p.context().newPage(); await r.goto(BASE + '/policies/refund-policy'); await r.waitForTimeout(500);
       ok(await r.$eval('.page-rte', e => /Modulo di recesso/.test(e.textContent) && e.querySelectorAll('mark').length > 0), `[${name}] policy recesso: testo e modulo di recesso, dati da compilare evidenziati`); await r.close(); }
@@ -60,33 +61,17 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
     await p.$eval('#shopify-section-drop .grid', el => scrollTo({ top: el.getBoundingClientRect().top + scrollY - 100, behavior: 'instant' })); await p.waitForTimeout(700);
     ok(!(await p.$eval('[data-shop-pill]', a => a.classList.contains('on'))), `[${name}] bottone Shop flottante: si toglie sopra la griglia prodotti`);
     ok(!(await p.$('[data-tb=customizer]')) && !(await p.$('[data-tb=plate]')), `[${name}] niente prodotti custom online`);
-    await p.$eval('[data-tb=reel]', el => scrollTo({ top: el.offsetTop + (el.offsetHeight - innerHeight) * 0.6, behavior: 'instant' })); await p.waitForTimeout(900);
-    ok(+(await p.$eval('[data-tb=reel]', el => getComputedStyle(el).getPropertyValue('--x'))) > 0.5, `[${name}] video del brand: si espande con lo scroll`);
-    if (name === 'mob') {
-      ok(await p.$eval('[data-tb=reel]', el => el.classList.contains('is-full') && getComputedStyle(el.querySelector('.reel__chips')).opacity === '1'), `[${name}] video del brand: linguette 01–05 a schermo pieno`);
-    }
-    await p.waitForTimeout(700);
-    ok(await p.$eval('[data-tb=reel]', el => el.classList.contains('more-on') && getComputedStyle(el.querySelector('.reel__more')).opacity === '1' && el.querySelector('.reel__more').textContent.replace(/\s+/g, ' ').includes('Scorri')), `[${name}] video del brand: a tutto schermo compare "Scorri giù · c'è il drop"`);
-    { let shown = 0, hits = 0;
-      for (let k = 0; k < 14; k++) {
-        await p.waitForTimeout(500);
-        const r = await p.evaluate(() => {
-          const s = document.querySelector('.reel__stk.on'); if (!s || getComputedStyle(s).opacity < 0.9) return null;
-          const a = s.getBoundingClientRect();
-          return [...document.querySelectorAll('.reel__clip.on .bub.on, .reel__rec, .reel__tc, .reel__meta, .reel__sound, .reel__cta, .reel__chips')].filter(e => { const b = e.getBoundingClientRect(); return b.width && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; }).length;
-        });
-        if (r !== null) { shown++; hits += r; }
-      }
-      ok(shown > 0 && hits === 0, `[${name}] video: gli sticker compaiono a turno senza coprire fumetti, HUD e bottoni (${shown} campioni)`); }
-    await p.click('[data-tb=reel] [data-chip="1"]'); await p.waitForTimeout(400);
-    ok((await p.textContent('[data-date-out]')) === 'Novembre 2026' && (await p.$eval('[data-tb=reel] [data-clip].on video', v => v.querySelector('source').src)).includes('tb-snow-impennate.mp4'), `[${name}] video del brand: cambio clip (le impennate)`);
-    await p.waitForTimeout(3600);
-    ok(await p.$$eval('[data-tb=reel] [data-clip].on .bub', x => x.length === 2 && x.every(b => b.classList.contains('on')) && x[0].classList.contains('bub--say')) && !(await p.$('[data-tb=reel] [data-clip]:not(.on) .bub.on')), `[${name}] video del brand: i fumetti escono uno dopo l'altro sulla clip`);
+    await p.$eval('[data-tb=lift]', el => scrollTo({ top: el.offsetTop + (el.offsetHeight - innerHeight) * 0.35, behavior: 'instant' })); await p.waitForTimeout(1500);
+    ok(await p.$eval('[data-tb=lift]', el => el.classList.contains('lift--pin')) && (await p.$eval('[data-lift-track]', t => new DOMMatrix(getComputedStyle(t).transform).m41)) < 1000, `[${name}] seggiovia: il cavo scorre con lo scroll`);
+    ok(await p.$$eval('[data-lift-c]', c => c.filter(x => x.classList.contains('on')).length === 1) && await p.$eval('[data-lift-cable] line', l => +l.getAttribute('x2') > 300), `[${name}] seggiovia: una sola cabina attiva, cavo disegnato`);
+    ok(await p.$eval('[data-lift-c].on .lift__bub', b => getComputedStyle(b).opacity > 0.9 && b.textContent.trim().length > 3), `[${name}] seggiovia: il fumetto della cabina attiva compare`);
+    ok(await p.$$eval('[data-lift-c]', cs => cs.every(c => { const b = c.querySelector('.lift__card').getBoundingClientRect(); return b.width > 100 && b.width < innerWidth * 0.6; })), `[${name}] seggiovia: video piccoli, mai a schermo intero`);
     if (await p.evaluate(() => document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"'))) {
       await p.waitForTimeout(1200);
-      ok(await p.$eval('[data-tb=reel] [data-clip].on video', v => !v.paused && v.currentTime > 0), `[${name}] video del brand: la clip parte`);
+      ok(await p.$eval('[data-lift-c].on video', v => !v.paused), `[${name}] seggiovia: il video attivo parte da solo`);
     }
-    await shot('reel');
+    ok((await p.textContent('[data-lift-alt]')).trim().length === 4, `[${name}] seggiovia: contatore quota`);
+    await shot('skilift');
     await shot('cadillac');
     ok(!(await p.$('[data-tb=mxs]')), `[${name}] home: niente Storia in moto (minigioco tolto)`);
     // crew wall: polaroids slide with the scroll, open big, step with the arrows
@@ -94,7 +79,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
     const cw1 = await p.$eval('[data-crew-row]', r => r.style.transform);
     await p.$eval('[data-tb=crew]', el => scrollTo({ top: el.offsetTop + el.offsetHeight * 0.4, behavior: 'instant' })); await p.waitForTimeout(700);
     const cw2 = await p.$eval('[data-crew-row]', r => r.style.transform);
-    ok((await p.$$('[data-tb=crew] .pol img')).length === 26 && (await p.$$('[data-tb=crew] .crew__stk')).length === 2 && cw1 !== cw2, `[${name}] foto della crew: 26 polaroid + 2 adesivi, le file scorrono con lo scroll`);
+    ok((await p.$$('[data-tb=crew] .pol img')).length === 20 && (await p.$$('[data-tb=crew] .crew__stk')).length === 2 && cw1 !== cw2, `[${name}] foto della crew: 20 polaroid + 2 adesivi, le file scorrono con lo scroll`);
     await shot('crew');
     await p.$eval('[data-tb=crew] [data-pol]', b => b.click()); await p.waitForTimeout(600);
     const lb1 = await p.$eval('[data-crew-lb]', d => ({ open: d.open, src: d.querySelector('[data-lb-img]').getAttribute('src'), cap: d.querySelector('[data-lb-cap]').textContent }));
@@ -102,7 +87,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
     const lb2 = await p.$eval('[data-lb-cap]', c => c.textContent);
     await shot('crew-lightbox');
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
-    ok(lb1.open && lb1.src.includes('tb-snow-6810.jpg') && lb1.cap === 'Tutta una ruota' && lb2 === 'La crew, tutta' && !(await p.$eval('[data-crew-lb]', d => d.open)), `[${name}] foto della crew: apertura grande, freccia avanti, Esc chiude`);
+    ok(lb1.open && lb1.src.includes('tb-snow-7402.jpg') && lb1.cap === 'La crew, tutta' && lb2 === 'Tutta una ruota' && !(await p.$eval('[data-crew-lb]', d => d.open)), `[${name}] foto della crew: apertura grande, freccia avanti, Esc chiude`);
     await p.$eval('#shopify-section-manifesto', el => el.scrollIntoView()); await p.waitForTimeout(300);
     await p.$eval('#shopify-section-drop', el => el.scrollIntoView()); await p.waitForTimeout(900);
     ok(await p.$$eval('#shopify-section-drop .sec__title.split-in .ch', x => x.length) > 3, `[${name}] titoli animati lettera per lettera`);

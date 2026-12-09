@@ -512,6 +512,57 @@
       }
       window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
     },
+    lift: function (root) {
+      var stage = $('.lift__s', root), track = $('[data-lift-track]', root), cards = $$('[data-lift-c]', root), cable = $('[data-lift-cable]', root);
+      var alt = $('[data-lift-alt]', root), bar = $('[data-lift-bar]', root), stks = $$('[data-lift-stk]', root);
+      if (!track || !cards.length) return;
+      var vids = cards.map(function (c) { return $('video', c); });
+      // tap a clip to play / pause it (also the only way to play in the reduced-motion layout)
+      cards.forEach(function (c, i) {
+        c.addEventListener('click', function () { var v = vids[i]; if (!v) return; if (v.paused) { v.play().catch(function () {}); v._manual = 1; } else { v.pause(); v._manual = 0; } });
+      });
+      if (reduce) { root.classList.add('lift--flat'); return; }
+      root.classList.add('lift--pin');
+      var shown = -1, lastTx = 0, sway = 0, active = -1, clock = 0, W = 0, H = 0, S = -0.055, line = cable ? $('line', cable) : null;
+      function setCable() {
+        W = window.innerWidth; H = stage.clientHeight;
+        if (!cable) return;
+        cable.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        var y0 = H * 0.3; line.setAttribute('x1', -20); line.setAttribute('y1', y0 + S * -20); line.setAttribute('x2', W + 20); line.setAttribute('y2', y0 + S * (W + 20));
+        track.style.top = (H * 0.3) + 'px';
+      }
+      function setActive(i) {
+        if (i === active) return; active = i;
+        cards.forEach(function (c, k) {
+          var on = k === i, v = vids[k]; c.classList.toggle('on', on);
+          if (!v) return;
+          if (on) { v.play().catch(function () {}); } else if (!v._manual) { v.pause(); }
+        });
+      }
+      new IntersectionObserver(function (es) { if (!es[0].isIntersecting) { active = -1; vids.forEach(function (v) { if (v) { v.pause(); v._manual = 0; } }); cards.forEach(function (c) { c.classList.remove('on'); }); } }).observe(root);
+      window.addEventListener('resize', setCable); setCable();
+      whileVisible(root, function (dt) {
+        dt = Math.max(0.001, Math.min(0.05, dt)); clock += dt;
+        var r = root.getBoundingClientRect(), tot = r.height - window.innerHeight, p = tot > 0 ? Math.max(0, Math.min(1, -r.top / tot)) : 0;
+        shown = shown < 0 ? p : shown + (p - shown) * Math.min(1, dt * 8);
+        var cw = cards[0].offsetWidth, tx0 = W * 0.62, tx1 = -(track.scrollWidth - W * 0.38);
+        var tx = tx0 + (tx1 - tx0) * shown, v = (tx - lastTx) / dt; lastTx = tx;
+        track.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,0,0)';
+        // the cars swing opposite to the way the cable pulls them, then settle
+        sway += (Math.max(-9, Math.min(9, -v * 0.0045)) - sway) * Math.min(1, dt * 6);
+        var best = 0, bd = 1e9;
+        cards.forEach(function (c, i) {
+          var cx = tx + c.offsetLeft + cw / 2, y = S * cx, d = Math.abs(cx - W / 2);
+          if (d < bd) { bd = d; best = i; }
+          c.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) rotate(' + (sway * (1 + 0.12 * Math.sin(i * 2.3)) + 1.3 * Math.sin(clock * 1.5 + i * 1.7)).toFixed(2) + 'deg)';
+        });
+        setActive(best);
+        stage.style.setProperty('--sx', (-shown * 60).toFixed(1) + 'px'); stage.style.setProperty('--sun', (shown * 90).toFixed(1) + 'px');
+        if (alt) alt.textContent = String(Math.round(1250 + shown * 1180)).padStart(4, '0');
+        if (bar) bar.style.width = (shown * 100).toFixed(1) + '%';
+        stks.forEach(function (el, i) { el.classList.toggle('on', shown > 0.06 + i * (0.8 / Math.max(1, stks.length))); });
+      });
+    },
     vscroll: function (root) {
       var video = $('video', root), bar = $('[data-vbar]', root), journey = $('[data-journey]', root);
       function progress() {
@@ -1250,6 +1301,61 @@
   /* ---------------- loader + cursor ---------------- */
   // opening: the Team Butti snowboarder rides a snow park track drawn to fit the screen (kicker, jump with a backflip and a grab,
   // landing, finish arch), throws powder and leaves its line; at the finish the snow cloud covers everything and settles on the page
+  // the snowboarder of the loader: a small skeleton (two-bone legs and arms, torso, head, board) drawn into snippets/snow-rider.liquid
+  var RIDER = {
+    ride: { hx: -2, hy: -62, tl: 24, bx: 0, by: -6, br: 0, fx: 46, fy: -76, rx: -22, ry: -80 },
+    load: { hx: -8, hy: -46, tl: 40, bx: 0, by: -6, br: 0, fx: 44, fy: -58, rx: -32, ry: -62 },
+    pop: { hx: 4, hy: -76, tl: -4, bx: 0, by: -6, br: -8, fx: 34, fy: -132, rx: -32, ry: -124 },
+    tuckIn: { hx: 6, hy: -66, tl: 30, bx: 8, by: -30, br: 6, fx: 40, fy: -52, rx: -30, ry: -96 },
+    tuck: { hx: 4, hy: -68, tl: 52, bx: 14, by: -44, br: -6, fx: 40, fy: -50, rx: -34, ry: -112 },
+    open: { hx: 2, hy: -78, tl: 6, bx: 0, by: -10, br: -2, fx: 62, fy: -104, rx: -52, ry: -110 },
+    land: { hx: -6, hy: -48, tl: 34, bx: 0, by: -6, br: 0, fx: 44, fy: -62, rx: -30, ry: -66 }
+  };
+  function riderRig(svg) {
+    var q = function (k) { return svg.querySelector('[data-r="' + k + '"]'); };
+    var E = { board: q('board'), legB: q('legB'), legF: q('legF'), shoeB: q('shoeB'), shoeF: q('shoeF'), armB: q('armB'), armF: q('armF'), torso: q('torso'), tt: q('tt'), neck: q('neck'), head: q('head') };
+    if (!E.board || !E.head) return null;
+    var T = 34, TO = 46, U1 = 28, U2 = 27, rad = Math.PI / 180;
+    function ik(ax, ay, bx, by, l1, l2, dir) {
+      var dx = bx - ax, dy = by - ay, d = Math.sqrt(dx * dx + dy * dy), mx = l1 + l2 - 0.5;
+      if (d > mx) { dx *= mx / d; dy *= mx / d; d = mx; bx = ax + dx; by = ay + dy; }
+      if (d < 10) d = 10;
+      var a = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))), k = Math.atan2(dy, dx) + dir * a;
+      return [ax + l1 * Math.cos(k), ay + l1 * Math.sin(k), bx, by];
+    }
+    var f = function (v) { return v.toFixed(1); };
+    function limb(g, ax, ay, kx, ky, bx, by, hand) {
+      var d = 'M' + f(ax) + ' ' + f(ay) + 'L' + f(kx) + ' ' + f(ky) + 'L' + f(bx) + ' ' + f(by);
+      g.querySelector('[data-k="ink"]').setAttribute('d', d); g.querySelector('[data-k="fill"]').setAttribute('d', d);
+      if (hand) { var h = g.querySelector('[data-k="hand"]'); h.setAttribute('cx', f(bx)); h.setAttribute('cy', f(by)); }
+    }
+    return function (P) {
+      var br = P.br * rad, cb = Math.cos(br), sb = Math.sin(br), tl = P.tl * rad;
+      E.board.setAttribute('transform', 'translate(' + f(P.bx) + ' ' + f(P.by) + ') rotate(' + f(P.br) + ')');
+      var foot = function (lx) { return [P.bx + lx * cb + 12 * sb, P.by + lx * sb - 12 * cb]; };
+      var fB = foot(-26), fF = foot(26);
+      E.shoeB.setAttribute('transform', 'translate(' + f(fB[0]) + ' ' + f(fB[1] + 3) + ') rotate(' + f(P.br) + ')');
+      E.shoeF.setAttribute('transform', 'translate(' + f(fF[0]) + ' ' + f(fF[1] + 3) + ') rotate(' + f(P.br) + ')');
+      var k1 = ik(P.hx, P.hy, fB[0], fB[1], T, T, -1), k2 = ik(P.hx, P.hy, fF[0], fF[1], T, T, -1);
+      limb(E.legB, P.hx, P.hy, k1[0], k1[1], k1[2], k1[3]); limb(E.legF, P.hx, P.hy, k2[0], k2[1], k2[2], k2[3]);
+      var sx = P.hx + TO * Math.sin(tl), sy = P.hy - TO * Math.cos(tl);
+      var d = 'M' + f(P.hx) + ' ' + f(P.hy) + 'L' + f(sx) + ' ' + f(sy);
+      E.torso.querySelector('[data-k="ink"]').setAttribute('d', d); E.torso.querySelector('[data-k="fill"]').setAttribute('d', d);
+      E.tt.setAttribute('transform', 'translate(' + f((P.hx + sx) / 2) + ' ' + f((P.hy + sy) / 2 - 2) + ') rotate(' + f(P.tl + 6) + ')');
+      var a1 = ik(sx, sy, P.rx, P.ry, U1, U2, 1), a2 = ik(sx, sy, P.fx, P.fy, U1, U2, 1);
+      limb(E.armB, sx, sy, a1[0], a1[1], a1[2], a1[3], 1); limb(E.armF, sx, sy, a2[0], a2[1], a2[2], a2[3], 1);
+      var ha = P.tl * 0.5 * rad, hx = sx + 20 * Math.sin(ha), hy = sy - 20 * Math.cos(ha);
+      E.neck.setAttribute('d', 'M' + f(sx) + ' ' + f(sy) + 'L' + f(hx) + ' ' + f(hy + 8));
+      E.head.setAttribute('transform', 'translate(' + f(hx) + ' ' + f(hy) + ') rotate(' + f(P.tl * 0.5) + ')');
+    };
+  }
+  function riderMix(a, b, t) { var o = {}; for (var k in a) o[k] = a[k] + (b[k] - a[k]) * t; return o; }
+  // the pose in the air: pop, tuck in, grab the board, open up for the landing (t 0..1 along the jump)
+  function riderAir(t) {
+    var K = [[0, RIDER.pop], [0.16, RIDER.tuckIn], [0.3, RIDER.tuck], [0.7, RIDER.tuck], [0.86, RIDER.open], [1, RIDER.open]];
+    for (var i = 1; i < K.length; i++) if (t <= K[i][0]) { var u = (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); return riderMix(K[i - 1][1], K[i][1], u * u * (3 - 2 * u)); }
+    return RIDER.open;
+  }
   function loader() {
     var l = $('#loader'); if (!l) return;
     var out = false, done = function () {
@@ -1261,10 +1367,12 @@
     lock(true);
     l.addEventListener('click', done);
     setTimeout(done, 6500);
-    var bike = $('[data-lbike]', l), fx = $('[data-lsand]', l), scene = $('[data-lscene]', l), art = $('.rider', bike);
+    var bike = $('[data-lbike]', l), fx = $('[data-lsand]', l), scene = $('[data-lscene]', l), art = $('.rider', bike), draw = riderRig(art), cur = riderMix(RIDER.ride, RIDER.ride, 0);
     var W = l.clientWidth, H = l.clientHeight, bw = bike.offsetWidth, bh = bw * 220 / 240;
     var WB = bw * 0.62, CX = bw * 0.5, GY = bh * (206 / 220), u = bw;
-    bike.style.transformOrigin = CX + 'px ' + GY + 'px';
+    var comH = 62 * bw / 240; // the rider turns around the middle of the body, not around the board
+    bike.style.transformOrigin = CX + 'px ' + (GY - comH) + 'px';
+    if (draw) draw(cur);
     // track: everything in px, scaled to the rider so the jump looks the same on a phone and on a big screen
     var y0 = H * (H > W * 1.1 ? 0.7 : 0.82), s = Math.min(1, W * 0.95 / (3.25 * u));
     l.style.setProperty('--ly', y0 + 'px');
@@ -1288,10 +1396,10 @@
       if (xc > A && xc < B) {
         var t = (xc - A) / (B - A);
         // a full backflip: the rider turns once around while the board follows the flight path
-        return { y: yA + (yB - yA) * t - peak * 4 * t * (1 - t), a: aA + (aB - aA) * t - 2 * Math.PI * sm(t), air: true, t: t };
+        return { y: yA + (yB - yA) * t - peak * 4 * t * (1 - t), a: aA + (aB - aA) * t - 2 * Math.PI * sm(t), ab: aA + (aB - aA) * t, air: true, t: t };
       }
       var yr = g(xc - WB / 2), yf = g(xc + WB / 2);
-      return { y: (yr + yf) / 2, a: Math.atan2(yf - yr, WB), air: false, t: 0 };
+      var ag = Math.atan2(yf - yr, WB); return { y: (yr + yf) / 2, a: ag, ab: ag, air: false, t: 0 };
     }
     // scene
     var n = function (v) { return v.toFixed(1); };
@@ -1377,9 +1485,14 @@
         // the angle is followed smoothly on the ground; in the air it is exact (the flip must close its full turn)
         if (!ps.air && ang !== null && ang < -Math.PI) ang += 2 * Math.PI;
         ang = ps.air || ang === null ? ps.a : ang + (ps.a - ang) * (1 - Math.exp(-dt * 26));
-        bike.style.transform = 'translate3d(' + n(x - CX) + 'px,' + n(ps.y - GY) + 'px,0) rotate(' + (ang * 180 / Math.PI).toFixed(2) + 'deg)';
-        // grab the board around the top of the flip
-        art.classList.toggle('grab', ps.air && ps.t > 0.28 && ps.t < 0.78);
+        var ab = ps.air ? ps.ab : ang;
+        bike.style.transform = 'translate3d(' + n(x - CX + comH * Math.sin(ab)) + 'px,' + n(ps.y - GY + comH * (1 - Math.cos(ab))) + 'px,0) rotate(' + (ang * 180 / Math.PI).toFixed(2) + 'deg)';
+        if (draw) {
+          // which pose the rider wants: ride, crouch before the kicker, pop on the lip, tuck and grab in the air, absorb the landing
+          var want = ps.air ? riderAir(ps.t) : clock - tLand < 0.16 ? RIDER.land : x > lip - 0.3 * u ? RIDER.pop : x > lip - 1.6 * u ? RIDER.load : RIDER.ride;
+          cur = riderMix(cur, want, 1 - Math.exp(-dt * (ps.air ? 34 : 13)));
+          var bob = ps.air ? 0 : Math.sin(clock * 13) * 1.4; cur.hy += bob; draw(cur); cur.hy -= bob;
+        }
         // shadow on the ground, smaller and lighter the higher the rider flies
         var hgt = Math.max(0, floor(x) - ps.y), sk = Math.max(0.35, 1 - hgt / (1.8 * bh));
         shadow.style.transform = 'translate3d(' + n(x - shW / 2) + 'px,' + n(floor(x) - shH / 2) + 'px,0) scale(' + sk.toFixed(3) + ')';

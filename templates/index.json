@@ -452,7 +452,8 @@
         "length": 130,
         "autoplay_next": 8,
         "scroll_hint": "Scorri giù"
-      }
+      },
+      "disabled": true
     },
     "crew": {
       "type": "crew-wall",
@@ -460,36 +461,36 @@
         "p01": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-snow-6810.jpg",
-            "caption": "Tutta una ruota"
+            "image": "shopify://shop_images/tb-snow-7402.jpg",
+            "caption": "La crew, tutta"
           }
         },
         "p02": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-snow-7402.jpg",
-            "caption": "La crew, tutta"
+            "image": "shopify://shop_images/tb-snow-6810.jpg",
+            "caption": "Tutta una ruota"
           }
         },
         "p03": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/tb-snow-6730.jpg",
-            "caption": "Il cielo è di chi impenna"
-          }
-        },
-        "p04": {
           "type": "photo",
           "settings": {
             "image": "shopify://shop_images/tb-snow-pol-03.jpg",
             "caption": "Arancio, sempre"
           }
         },
+        "p04": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tb-snow-6969.jpg",
+            "caption": "Gas, fango, camu"
+          }
+        },
         "p05": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-snow-6755.jpg",
-            "caption": "Rosso fuoco"
+            "image": "shopify://shop_images/tb-snow-7404.jpg",
+            "caption": "La Yaris verde militare"
           }
         },
         "s1": {
@@ -504,8 +505,8 @@
         "p06": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-snow-6789.jpg",
-            "caption": "Merde X camu"
+            "image": "shopify://shop_images/tb-snow-6832.jpg",
+            "caption": "Blu al tramonto"
           }
         },
         "p07": {
@@ -518,50 +519,59 @@
         "p08": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-snow-6820.jpg",
-            "caption": "Merde X in strada"
+            "image": "shopify://shop_images/tb-snow-chianni-05.jpg",
+            "caption": "Lavaggio moto"
           }
         },
         "p09": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/tb-snow-6832.jpg",
-            "caption": "Blu al tramonto"
-          }
-        },
-        "p10": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/tb-snow-6969.jpg",
-            "caption": "Gas, fango, camu"
-          }
-        },
-        "p11": {
           "type": "photo",
           "settings": {
             "image": "shopify://shop_images/tb-snow-pol-08.jpg",
             "caption": "Occhiali e cappuccio"
           }
         },
-        "p12": {
+        "p10": {
           "type": "photo",
           "settings": {
             "image": "shopify://shop_images/tb-snow-7027.jpg",
             "caption": "Rosso e nero"
           }
         },
+        "p11": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tb-snow-6789.jpg",
+            "caption": "Merde X camu"
+          }
+        },
+        "p12": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tb-snow-pol-09.jpg",
+            "caption": "Neve? Quasi"
+          }
+        },
         "p13": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-snow-7039.jpg",
-            "caption": "Mani in alto"
+            "image": "shopify://shop_images/tb-snow-7409.jpg",
+            "caption": "Prima della corsa"
           }
         },
         "p14": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-snow-pol-09.jpg",
-            "caption": "Neve? Quasi"
+            "image": "shopify://shop_images/tb-snow-chianni-12.jpg",
+            "caption": "Fango addosso"
+          }
+        },
+        "s2": {
+          "type": "sticker",
+          "settings": {
+            "image": "shopify://shop_images/tb-sticker-team-butti-merde.png",
+            "size": 180,
+            "text": "Team Butti Merde",
+            "style": "e"
           }
         },
         "p15": {
@@ -574,87 +584,36 @@
         "p16": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-snow-7409.jpg",
-            "caption": "Prima della corsa"
-          }
-        },
-        "s2": {
-          "type": "sticker",
-          "settings": {
-            "image": "shopify://shop_images/tb-sticker-team-butti-merde.png",
-            "size": 180,
-            "text": "Team Butti Merde",
-            "style": "e"
-          }
-        },
-        "p17": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/tb-snow-6943.jpg",
-            "caption": "Fluo 00"
-          }
-        },
-        "p18": {
-          "type": "photo",
-          "settings": {
             "image": "shopify://shop_images/tb-snow-pol-05.jpg",
             "caption": "Pausa al sole"
           }
         },
-        "p19": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/tb-snow-7000.jpg",
-            "caption": "Verde fluo, ruota su"
-          }
-        },
-        "p20": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/tb-snow-7145.jpg",
-            "caption": "00 a tutta"
-          }
-        },
-        "p21": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/tb-snow-pol-11.jpg",
-            "caption": "Bianco e arancio"
-          }
-        },
-        "p22": {
+        "p17": {
           "type": "photo",
           "settings": {
             "image": "shopify://shop_images/tb-snow-7314.jpg",
             "caption": "In due, in fila"
           }
         },
-        "p23": {
+        "p18": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-snow-7404.jpg",
-            "caption": "La Yaris verde militare"
+            "image": "shopify://shop_images/tb-snow-pol-11.jpg",
+            "caption": "Bianco e arancio"
           }
         },
-        "p24": {
+        "p19": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tb-snow-6943.jpg",
+            "caption": "Fluo 00"
+          }
+        },
+        "p20": {
           "type": "photo",
           "settings": {
             "image": "shopify://shop_images/tb-snow-pol-12.jpg",
             "caption": "Occhi su, dita giù"
-          }
-        },
-        "p25": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/tb-snow-chianni-05.jpg",
-            "caption": "Lavaggio moto"
-          }
-        },
-        "p26": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/tb-snow-chianni-12.jpg",
-            "caption": "Fango addosso"
           }
         }
       },
@@ -674,19 +633,13 @@
         "p12",
         "p13",
         "p14",
+        "s2",
         "p15",
         "p16",
-        "s2",
         "p17",
         "p18",
         "p19",
-        "p20",
-        "p21",
-        "p22",
-        "p23",
-        "p24",
-        "p25",
-        "p26"
+        "p20"
       ],
       "settings": {}
     },
@@ -735,20 +688,22 @@
         "k2": {
           "type": "sticker",
           "settings": {
+            "image": "shopify://shop_images/tb-sticker-team-butti-groovy.png",
             "text": "Team Butti",
-            "size": 160,
+            "size": 190,
             "x": 72,
-            "y": 12,
+            "y": 8,
             "rotate": 6
           }
         },
         "k3": {
           "type": "sticker",
           "settings": {
+            "image": "shopify://shop_images/tb-sticker-soldatino-skate.png",
             "text": "Merde",
             "size": 160,
-            "x": 80,
-            "y": 58,
+            "x": 84,
+            "y": 46,
             "rotate": -5
           }
         },
@@ -780,14 +735,122 @@
         "k4",
         "k5"
       ]
+    },
+    "skilift": {
+      "type": "skilift",
+      "blocks": {
+        "l1": {
+          "type": "clip",
+          "settings": {
+            "video": "shopify://files/videos/tb-snow-snow.mp4",
+            "title": "Send it",
+            "place": "Snowpark",
+            "date": "Dicembre 2026",
+            "bubbles": "\"Backflip? Ci sta, frate.\""
+          }
+        },
+        "l2": {
+          "type": "clip",
+          "settings": {
+            "video": "shopify://files/videos/tb-snow-impennate.mp4",
+            "title": "Una ruota sola",
+            "place": "Chianni",
+            "date": "Novembre 2026",
+            "bubbles": "\"Impenna e non scende più.\""
+          }
+        },
+        "l3": {
+          "type": "clip",
+          "settings": {
+            "video": "shopify://files/videos/tb-snow-sottomacchina.mp4",
+            "title": "Sotto la Jeep",
+            "place": "Chianni",
+            "date": "Novembre 2026",
+            "bubbles": "Riposino."
+          }
+        },
+        "l4": {
+          "type": "clip",
+          "settings": {
+            "video": "shopify://files/videos/tb-snow-villa.mp4",
+            "title": "La villa",
+            "place": "Chianni",
+            "date": "Novembre 2026",
+            "bubbles": "\"Quanto siamo belli.\""
+          }
+        },
+        "l5": {
+          "type": "clip",
+          "settings": {
+            "video": "shopify://files/videos/tb-snow-fitleo.mp4",
+            "title": "Fit check",
+            "place": "Chianni",
+            "date": "Novembre 2026",
+            "bubbles": "Maglia nuova, gas aperto."
+          }
+        },
+        "t1": {
+          "type": "sticker",
+          "settings": {
+            "image": "shopify://shop_images/tb-sticker-soldatino-skate.png",
+            "text": "Team Butti",
+            "size": 150,
+            "x": 4,
+            "y": 58,
+            "rotate": -8
+          }
+        },
+        "t2": {
+          "type": "sticker",
+          "settings": {
+            "image": "shopify://shop_images/tb-sticker-dito-medio.png",
+            "text": "Team Butti",
+            "size": 130,
+            "x": 84,
+            "y": 16,
+            "rotate": 9
+          }
+        },
+        "t3": {
+          "type": "sticker",
+          "settings": {
+            "image": "shopify://shop_images/tb-sticker-pigboy.png",
+            "text": "Team Butti",
+            "size": 130,
+            "x": 88,
+            "y": 62,
+            "rotate": -6
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "kicker": "Girato da noi · nessun attore",
+        "title_1": "Sali",
+        "title_2": "con noi",
+        "alt_label": "Quota",
+        "cta_label": "Shop il drop",
+        "cta_link": "/collections/drop-snow",
+        "length": 340
+      }
     }
   },
   "order": [
     "hero",
     "tapes",
-    "drop",
-    "reel",
     "bigvideo",
+    "drop",
+    "skilift",
+    "reel",
     "cadillac",
     "manifesto",
     "crew",

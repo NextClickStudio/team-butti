@@ -1,0 +1,103 @@
+{%- comment -%}
+  "Skilift": the small vertical clips (wheelies, snowboard, under the car...) hang from a ski-lift cable that crosses the screen while you scroll.
+  The clip in the middle plays by itself and pops its speech bubble, the others wait. Altitude counter, ticket tags, stickers.
+  Not full screen on purpose: the big horizontal video is the only full screen one. Live store: hidden until a clip has a video.
+{%- endcomment -%}
+{%- liquid
+  assign clips = section.blocks | where: 'type', 'clip'
+  assign stickers = section.blocks | where: 'type', 'sticker'
+  assign has_video = false
+  for c in clips
+    if c.settings.video != blank
+      assign has_video = true
+      break
+    endif
+  endfor
+-%}
+{%- if has_video or request.design_mode -%}
+<section class="lift" id="skilift" data-tb="lift" style="--ll: {{ section.settings.length }}vh">
+  <div class="lift__s">
+    <div class="lift__sky" aria-hidden="true">
+      <div class="lift__sun"></div>
+      {% render 'snow-mountains' %}
+    </div>
+    <header class="lift__h">
+      <span class="lift__k">{{ section.settings.kicker | escape }}</span>
+      <h2 class="lift__t d"><span>{{ section.settings.title_1 | escape }}</span> <span class="lift__o">{{ section.settings.title_2 | escape }}</span></h2>
+    </header>
+    <svg class="lift__cable" data-lift-cable aria-hidden="true" focusable="false"><line x1="0" y1="0" x2="100" y2="0"/></svg>
+    <div class="lift__track" data-lift-track>
+      {%- for c in clips -%}
+        {%- assign bubbles = c.settings.bubbles | split: '|' -%}
+        <figure class="lift__c" data-lift-c style="--i: {{ forloop.index0 }}" {{ c.shopify_attributes }}>
+          <i class="lift__pulley"></i><i class="lift__rope"></i><i class="lift__bar"></i>
+          <div class="lift__card">
+            {%- if c.settings.video != blank -%}
+              {{ c.settings.video | video_tag: autoplay: false, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '540x', class: 'lift__v' }}
+            {%- else -%}
+              <div class="lift__empty">Carica un video verticale</div>
+            {%- endif -%}
+            <span class="lift__no">N°{{ forloop.index | prepend: '0' }}</span>
+            {%- if bubbles.size > 0 -%}
+              {%- assign b1 = bubbles.first | strip -%}
+              <span class="lift__bub{% if b1 contains '"' %} lift__bub--say{% endif %}">{{ b1 | remove: '"' | escape }}</span>
+            {%- endif -%}
+          </div>
+          <figcaption class="lift__tag"><b>{{ c.settings.title | escape }}</b><span>{{ c.settings.place | escape }}{% if c.settings.date != blank %} · {{ c.settings.date | escape }}{% endif %}</span></figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+    {%- for s in stickers -%}
+      <span class="lift__stk" style="--x: {{ s.settings.x }}%; --y: {{ s.settings.y }}%; --r: {{ s.settings.rotate }}deg; --w: {{ s.settings.size }}px" data-lift-stk {{ s.shopify_attributes }}>
+        {%- if s.settings.image != blank -%}{{ s.settings.image | image_url: width: 400 | image_tag: alt: s.settings.text, loading: 'lazy' }}{%- else -%}<b>{{ s.settings.text | escape }}</b>{%- endif -%}
+      </span>
+    {%- endfor -%}
+    <div class="lift__hud">
+      <span class="lift__alt">{{ section.settings.alt_label | escape }} <b data-lift-alt>0000</b> m</span>
+      <i class="lift__line"><u data-lift-bar></u></i>
+      {%- if section.settings.cta_label != blank -%}<a class="lift__cta" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">{{ section.settings.cta_label | escape }} →</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Skilift (video verticali)",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Sopratitolo", "default": "Girato da noi · nessun attore" },
+    { "type": "text", "id": "title_1", "label": "Titolo", "default": "Tutti" },
+    { "type": "text", "id": "title_2", "label": "Titolo (contorno)", "default": "su" },
+    { "type": "text", "id": "alt_label", "label": "Contatore quota", "default": "Quota" },
+    { "type": "text", "id": "cta_label", "label": "Bottone", "default": "Shop il drop" },
+    { "type": "url", "id": "cta_link", "label": "Link del bottone" },
+    { "type": "range", "id": "length", "label": "Lunghezza dello scroll (vh)", "min": 200, "max": 500, "step": 10, "default": 340 }
+  ],
+  "blocks": [
+    {
+      "type": "clip",
+      "name": "Video verticale",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video (9:16)" },
+        { "type": "text", "id": "title", "label": "Titolo", "default": "Send it" },
+        { "type": "text", "id": "place", "label": "Luogo", "default": "Chianni" },
+        { "type": "text", "id": "date", "label": "Data", "default": "Dicembre 2026" },
+        { "type": "text", "id": "bubbles", "label": "Fumetto", "default": "\"Che giornata.\"", "info": "Tra virgolette = fumetto parlato." }
+      ]
+    },
+    {
+      "type": "sticker",
+      "name": "Sticker",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Immagine" },
+        { "type": "text", "id": "text", "label": "Testo (senza immagine)", "default": "Team Butti" },
+        { "type": "range", "id": "size", "label": "Larghezza", "min": 80, "max": 300, "step": 10, "default": 150, "unit": "px" },
+        { "type": "range", "id": "x", "label": "Posizione orizzontale", "min": 0, "max": 92, "step": 1, "default": 80, "unit": "%" },
+        { "type": "range", "id": "y", "label": "Posizione verticale", "min": 2, "max": 90, "step": 1, "default": 10, "unit": "%" },
+        { "type": "range", "id": "rotate", "label": "Rotazione", "min": -20, "max": 20, "step": 1, "default": 6, "unit": "°" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Skilift (video verticali)" }]
+}
+{% endschema %}
