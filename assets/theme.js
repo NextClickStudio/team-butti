@@ -276,7 +276,7 @@
       boxes.forEach(function (b) {
         $$('[data-lu]', b).forEach(function (u) {
           var t = pad(v[u.dataset.lu]);
-          if (u.textContent !== t) { u.textContent = t; if (u.dataset.lu === 's' && b.classList.contains('lockbig')) { u.classList.remove('flip'); void u.offsetWidth; u.classList.add('flip'); } }
+          if (u.textContent !== t) { u.textContent = t; if (u.dataset.lu === 's') { u.classList.remove('lk-tick'); void u.offsetWidth; u.classList.add('lk-tick'); } }
         });
       });
       if (left <= 0) { setTimeout(function () { location.replace(location.pathname + '?open=' + Date.now()); }, 1200); return; }
