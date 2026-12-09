@@ -1,26 +1,52 @@
 {%- comment -%}
-  Big horizontal video (replaces the Cadillac road in the Drop Snow theme). Pinned full screen while you scroll:
-  the frame opens from a rounded card to the whole screen, the headline slides, stickers pop in one after the other.
+  The big horizontal video, shown like a short film. It sits pinned on screen while you scroll: the frame opens from a card to full width,
+  between two black cinema bars (REC, label, timecode on top, one segment per chapter at the bottom).
+  Everything follows the video itself, not the scroll: the chapter title in the lower third changes when the video changes scene,
+  and the stickers come and go at the second you set (from / to, in seconds of the video).
   Live store: hidden until a video is set. Theme editor: placeholder shown.
 {%- endcomment -%}
-{%- assign stickers = section.blocks | where: 'type', 'sticker' -%}
+{%- liquid
+  assign chapters = section.blocks | where: 'type', 'chapter'
+  assign stickers = section.blocks | where: 'type', 'sticker'
+  assign first = chapters.first
+-%}
 {%- if section.settings.video != blank or request.design_mode -%}
 <section class="vbig" id="vbig" data-tb="vbig" style="height: {{ section.settings.length }}vh">
   <div class="vbig__s">
     <div class="vbig__frame" data-vbig-frame>
       {%- if section.settings.video != blank -%}
-        {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '1600x', class: 'vbig__v' }}
+        {{ section.settings.video | video_tag: autoplay: false, loop: true, muted: true, controls: false, playsinline: true, preload: 'auto', image_size: '1600x', class: 'vbig__v' }}
       {%- else -%}
         <div class="vbig__empty">Carica il video orizzontale</div>
       {%- endif -%}
       <div class="vbig__shade"></div>
-      <div class="vbig__hud" aria-hidden="true"><i></i>REC · {{ section.settings.place | escape }}</div>
-      <h2 class="vbig__t d" data-vbig-t><span>{{ section.settings.title_1 | escape }}</span><span class="vbig__t--out">{{ section.settings.title_2 | escape }}</span></h2>
-      {%- for st in stickers -%}
-        <span class="vbig__stk" data-vbig-stk style="--x: {{ st.settings.x }}%; --y: {{ st.settings.y }}%; --r: {{ st.settings.rotate }}deg; --w: {{ st.settings.size }}px" {{ st.shopify_attributes }}>
-          {%- if st.settings.image != blank -%}{{ st.settings.image | image_url: width: 500 | image_tag: alt: st.settings.text, loading: 'lazy' }}{%- else -%}<b>{{ st.settings.text | escape }}</b>{%- endif -%}
-        </span>
-      {%- endfor -%}
+      <div class="vbig__bar vbig__bar--t" aria-hidden="true">
+        <span class="vbig__rec"><i></i>REC</span>
+        <span class="vbig__lab">{{ section.settings.label | escape }}</span>
+        <span class="vbig__tg">{{ section.settings.tagline | escape }}</span>
+        <span class="vbig__tc" data-vb-tc>00:00:00</span>
+      </div>
+      <div class="vbig__stage">
+        {%- for st in stickers -%}
+          <span class="vbig__stk" data-vb-stk data-from="{{ st.settings.from }}" data-to="{{ st.settings.to }}" style="--x: {{ st.settings.x }}%; --y: {{ st.settings.y }}%; --r: {{ st.settings.rotate }}deg; --w: {{ st.settings.size }}px" {{ st.shopify_attributes }}>
+            {%- if st.settings.image != blank -%}{{ st.settings.image | image_url: width: 500 | image_tag: alt: st.settings.text, loading: 'lazy' }}{%- else -%}<b>{{ st.settings.text | escape }}</b>{%- endif -%}
+          </span>
+        {%- endfor -%}
+        {%- if first -%}
+          <div class="vbig__lt" data-vb-lt>
+            <span class="vbig__no" data-vb-no>01</span>
+            <h2 class="vbig__ct d" data-vb-title>{{ first.settings.title | escape }}</h2>
+            <p class="vbig__cs" data-vb-sub>{{ first.settings.sub | escape }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="vbig__bar vbig__bar--b">
+        <div class="vbig__segs">
+          {%- for ch in chapters -%}
+            <button type="button" class="vbig__seg" data-vb-ch data-from="{{ ch.settings.start }}" data-title="{{ ch.settings.title | escape }}" data-sub="{{ ch.settings.sub | escape }}" {{ ch.shopify_attributes }}><u></u><span>{{ ch.settings.title | escape }}</span></button>
+          {%- endfor -%}
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -31,21 +57,32 @@
   "name": "Video grande orizzontale",
   "settings": [
     { "type": "video", "id": "video", "label": "Video orizzontale" },
-    { "type": "text", "id": "title_1", "label": "Titolo", "default": "Drop" },
-    { "type": "text", "id": "title_2", "label": "Titolo (contorno)", "default": "Snow" },
-    { "type": "text", "id": "place", "label": "Luogo (HUD)", "default": "Chianni · Dicembre 2026" },
-    { "type": "range", "id": "length", "label": "Lunghezza dello scroll (vh)", "min": 150, "max": 400, "step": 10, "default": 240 }
+    { "type": "text", "id": "label", "label": "Etichetta in alto", "default": "Team Butti · Chianni · Dicembre 2026" },
+    { "type": "text", "id": "tagline", "label": "Frase in alto a destra", "default": "Moto · Neve · Strada" },
+    { "type": "range", "id": "length", "label": "Quanto resta fermo mentre scorri (vh)", "min": 150, "max": 500, "step": 10, "default": 300 }
   ],
   "blocks": [
+    {
+      "type": "chapter",
+      "name": "Capitolo",
+      "settings": [
+        { "type": "number", "id": "start", "label": "Parte al secondo", "default": 0 },
+        { "type": "text", "id": "title", "label": "Titolo", "default": "Il prato" },
+        { "type": "text", "id": "sub", "label": "Riga sotto", "default": "Chianni, prima corsa." }
+      ]
+    },
     {
       "type": "sticker",
       "name": "Sticker",
       "settings": [
+        { "type": "paragraph", "content": "Compare dal secondo \"Da\" al secondo \"A\" del video, poi sparisce." },
+        { "type": "number", "id": "from", "label": "Da (secondo)", "default": 0 },
+        { "type": "number", "id": "to", "label": "A (secondo)", "default": 3 },
         { "type": "image_picker", "id": "image", "label": "Immagine" },
         { "type": "text", "id": "text", "label": "Testo (senza immagine)", "default": "Team Butti" },
         { "type": "range", "id": "size", "label": "Larghezza", "min": 90, "max": 320, "step": 10, "default": 170, "unit": "px" },
         { "type": "range", "id": "x", "label": "Posizione orizzontale", "min": 2, "max": 90, "step": 1, "default": 10, "unit": "%" },
-        { "type": "range", "id": "y", "label": "Posizione verticale", "min": 4, "max": 85, "step": 1, "default": 20, "unit": "%" },
+        { "type": "range", "id": "y", "label": "Posizione verticale", "min": 4, "max": 80, "step": 1, "default": 20, "unit": "%" },
         { "type": "range", "id": "rotate", "label": "Rotazione", "min": -20, "max": 20, "step": 1, "default": -6, "unit": "°" }
       ]
     }

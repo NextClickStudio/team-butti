@@ -5,7 +5,6 @@
 {%- endcomment -%}
 {%- liquid
   assign clips = section.blocks | where: 'type', 'clip'
-  assign stickers = section.blocks | where: 'type', 'sticker'
   assign has_video = false
   for c in clips
     if c.settings.video != blank
@@ -17,10 +16,8 @@
 {%- if has_video or request.design_mode -%}
 <section class="lift" id="skilift" data-tb="lift" style="--ll: {{ section.settings.length }}vh">
   <div class="lift__s">
-    <div class="lift__sky" aria-hidden="true">
-      <div class="lift__sun"></div>
-      {% render 'snow-mountains' %}
-    </div>
+    <div class="lift__sky" aria-hidden="true"><div class="lift__dusk"></div><div class="lift__sun"></div></div>
+    {% render 'lift-peaks' %}
     <header class="lift__h">
       <span class="lift__k">{{ section.settings.kicker | escape }}</span>
       <h2 class="lift__t d"><span>{{ section.settings.title_1 | escape }}</span> <span class="lift__o">{{ section.settings.title_2 | escape }}</span></h2>
@@ -47,11 +44,6 @@
         </figure>
       {%- endfor -%}
     </div>
-    {%- for s in stickers -%}
-      <span class="lift__stk" style="--x: {{ s.settings.x }}%; --y: {{ s.settings.y }}%; --r: {{ s.settings.rotate }}deg; --w: {{ s.settings.size }}px" data-lift-stk {{ s.shopify_attributes }}>
-        {%- if s.settings.image != blank -%}{{ s.settings.image | image_url: width: 400 | image_tag: alt: s.settings.text, loading: 'lazy' }}{%- else -%}<b>{{ s.settings.text | escape }}</b>{%- endif -%}
-      </span>
-    {%- endfor -%}
     <div class="lift__hud">
       <span class="lift__alt">{{ section.settings.alt_label | escape }} <b data-lift-alt>0000</b> m</span>
       <i class="lift__line"><u data-lift-bar></u></i>
@@ -71,7 +63,7 @@
     { "type": "text", "id": "alt_label", "label": "Contatore quota", "default": "Quota" },
     { "type": "text", "id": "cta_label", "label": "Bottone", "default": "Shop il drop" },
     { "type": "url", "id": "cta_link", "label": "Link del bottone" },
-    { "type": "range", "id": "length", "label": "Lunghezza dello scroll (vh)", "min": 200, "max": 500, "step": 10, "default": 340 }
+    { "type": "range", "id": "length", "label": "Lunghezza dello scroll (vh)", "min": 200, "max": 500, "step": 10, "default": 360 }
   ],
   "blocks": [
     {
@@ -83,18 +75,6 @@
         { "type": "text", "id": "place", "label": "Luogo", "default": "Chianni" },
         { "type": "text", "id": "date", "label": "Data", "default": "Dicembre 2026" },
         { "type": "text", "id": "bubbles", "label": "Fumetto", "default": "\"Che giornata.\"", "info": "Tra virgolette = fumetto parlato." }
-      ]
-    },
-    {
-      "type": "sticker",
-      "name": "Sticker",
-      "settings": [
-        { "type": "image_picker", "id": "image", "label": "Immagine" },
-        { "type": "text", "id": "text", "label": "Testo (senza immagine)", "default": "Team Butti" },
-        { "type": "range", "id": "size", "label": "Larghezza", "min": 80, "max": 300, "step": 10, "default": 150, "unit": "px" },
-        { "type": "range", "id": "x", "label": "Posizione orizzontale", "min": 0, "max": 92, "step": 1, "default": 80, "unit": "%" },
-        { "type": "range", "id": "y", "label": "Posizione verticale", "min": 2, "max": 90, "step": 1, "default": 10, "unit": "%" },
-        { "type": "range", "id": "rotate", "label": "Rotazione", "min": -20, "max": 20, "step": 1, "default": 6, "unit": "°" }
       ]
     }
   ],

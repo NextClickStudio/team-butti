@@ -12,6 +12,10 @@ Il disegno delle maglie è lo stesso file (`assets/tb-jersey.js`) usato dalla pr
 | Unica prova che manca | Anteprima su un negozio Shopify vero (serve accesso al negozio o un development store gratuito) |
 
 ## Novità v2.7.0 (Drop Snow, tema Snowboard)
+
+- **Box video orizzontale in stile film**: barre nere da cinema (REC, etichetta, timecode in alto; un segmento per capitolo in basso), titolo del capitolo che cambia con la scena, sticker che entrano ed escono ai secondi impostati (da/a). Nessun titolo "Drop Snow" gigante.
+- **Sali con noi**: montagne a 3 livelli con parallasse, nuvole e sole che calano, niente sticker; testi non sovrapposti.
+- **Cadillac** di nuovo in pagina, tra il manifesto e la crew, con il cartello finale "Drop 12 dicembre".
 - Shop di nuovo aperto, ma solo con il **Drop Snow** (12 dicembre): le 9 maglie hockey e cross, niente archivio, niente Drop Fuck/Hotmilf nei menu. "Completa il fit" mostra solo maglie del Drop Snow.
 - Ordine della home: hero, nastri, **video grande orizzontale** (si apre a tutto schermo mentre scorri, con sticker), Drop Snow, **Skilift**, scritte con gli sticker, crew, Instagram, storia. Il vecchio reel a schermo intero e la Cadillac sono spenti (non cancellati).
 - **Skilift** (sezione nuova, "Sali con noi"): i video verticali (snowboard, impennate, sotto la Jeep, villa, fit check) sono piccoli e appesi a un cavo di seggiovia che scorre con lo scroll. La cabina in mezzo parte da sola e mostra il suo fumetto, le altre aspettano; le cabine oscillano quando scorri. Contatore di quota, biglietti con titolo e luogo, sticker. Si aggiungono clip dall'editor ("Video verticale").

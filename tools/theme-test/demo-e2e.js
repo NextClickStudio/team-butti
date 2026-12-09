@@ -16,7 +16,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
     ok(!(await p.$('#loader')), `[${name}] loader: finito, la pagina si vede`);
     await p.goto(BASE + '/collections/all'); await p.goto(BASE + '/'); await p.waitForTimeout(1500);
     ok(!(await p.$('#loader')), `[${name}] loader: tornando alla home nella stessa visita non riparte`);
-    ok(await p.$$eval('.stk--img img', i => i.length === 6 && i.every(x => /tb-sticker-/.test(x.src))) && (await p.$$('[data-lift-stk] img')).length === 3, `[${name}] sticker veri: 4 nel manifesto, 2 nel muro della crew, 3 sulla seggiovia`);
+    ok(await p.$$eval('.stk--img img', i => i.length === 6 && i.every(x => /tb-sticker-/.test(x.src))) && (await p.$$('.vbig [data-vb-stk] img')).length === 5 && !(await p.$('.lift [data-lift-stk]')), `[${name}] sticker veri: 4 nel manifesto, 2 nel muro della crew, 5 sul video grande, nessuno sulla seggiovia`);
     ok(!(await p.$('#countdown')) && !(await p.$('[data-hero-count]')), `[${name}] niente countdown in fondo né bottone countdown nella hero`);
     ok(/Shop il drop/.test(await p.textContent('.hero__top')), `[${name}] hero: bottone Shop il drop`);
     ok(/Drop/.test(await p.textContent('#shopify-section-drop .sec__title')) && /Snow/.test(await p.textContent('#shopify-section-drop .sec__title')), `[${name}] griglia: Drop Snow`);
@@ -37,7 +37,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
     ok(!/nextclick/i.test(await p.content()), `[${name}] nessun riferimento a NextClick nella pagina`);
     ok((await p.$$('[data-tb=lift] [data-lift-c] video')).length === 5 && !(await p.$('[data-tb=reel]')) && !!(await p.$('[data-tb=story] video')), `[${name}] home: 5 video verticali sulla seggiovia, il vecchio reel a schermo intero non c'è più`);
     ok(await p.$$eval('[data-tb=lift] source', s => s.length === 5 && s.every(x => /tb-snow-(snow|impennate|sottomacchina|villa|fitleo)\.mp4/.test(x.src))), `[${name}] seggiovia: i 5 video giusti`);
-    ok(await p.evaluate(() => { const ids = [...document.querySelectorAll('main > .shopify-section, main section[id]')].map(e => e.id.replace('shopify-section-', '')); const o = k => ids.findIndex(i => i === k || i.includes(k)); return o('bigvideo') >= 0 && o('bigvideo') < o('drop') && o('drop') < o('skilift') && o('skilift') < o('manifesto'); }), `[${name}] ordine: video grande, drop, seggiovia, manifesto`);
+    ok(await p.evaluate(() => { const ids = [...document.querySelectorAll('main > .shopify-section, main section[id]')].map(e => e.id.replace('shopify-section-', '')); const o = k => ids.findIndex(i => i === k || i.includes(k)); return o('bigvideo') >= 0 && o('bigvideo') < o('drop') && o('drop') < o('skilift') && o('skilift') < o('manifesto') && o('manifesto') < ids.findIndex(i => i.includes('cadillac')) && ids.findIndex(i => i.includes('cadillac')) < o('crew'); }), `[${name}] ordine: video grande, drop, seggiovia, manifesto, Cadillac, crew`);
     ok(!(await p.content()).includes('SoCal') && (await p.textContent('#shopify-section-manifesto')).replace(/\s+/g, ' ').includes('Non siamo nati a Los Angeles'), `[${name}] manifesto "Non siamo nati a Los Angeles"`);
     ok(await p.$eval('[data-tb=lift] .lift__cta', a => a.getAttribute('href') === '/collections/drop-snow'), `[${name}] seggiovia: bottone shop`);
     ok(!(await p.$('[data-tb=trust]')), `[${name}] niente fascia gialla sotto il drop`);
@@ -51,7 +51,9 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
     { let seen = false; const H = await p.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 900; y < H && !seen; y += 150) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(260); seen = await p.$eval('[data-shop-pill]', a => a.classList.contains('on') && a.getAttribute('href') === '/collections/all'); }
       ok(seen, `[${name}] bottone Shop flottante: compare scorrendo`); }
-    ok(!(await p.$('[data-tb=vscroll]')) && (await p.$$('.vbig [data-vbig-stk]')).length === 5, `[${name}] video grande: presente con 5 sticker, Cadillac spenta`);
+    ok(!!(await p.$('[data-tb=vscroll]')) && (await p.$$('.vbig [data-vb-ch]')).length === 7 && (await p.$$('.vbig [data-vb-stk]')).length === 9 && !(await p.$('.vbig .vbig__t')), `[${name}] video grande: 7 capitoli, 9 sticker a tempo, nessun titolone; Cadillac di nuovo in home`);
+    await p.waitForTimeout(1200);
+    ok(await p.$eval('[data-vb-title]', t => t.textContent.trim().length > 3) && /^00:\d\d:\d\d$/.test(await p.textContent('[data-vb-tc]')) && (await p.$$('.vbig .vbig__seg.on')).length === 1, `[${name}] video grande: titolo del capitolo, timecode e segmento attivo seguono il video`);
     await p.$eval('#shopify-section-manifesto', el => scrollTo({ top: el.offsetTop, behavior: 'instant' })); await p.waitForTimeout(700);
     ok(!(await p.$eval('[data-shop-pill]', a => a.classList.contains('on'))), `[${name}] bottone Shop flottante: non copre gli sticker del manifesto`);
     if (name === 'mob') {

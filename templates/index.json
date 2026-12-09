@@ -302,7 +302,7 @@
           "type": "sign",
           "settings": {
             "title": "Drop",
-            "sub": "Snow",
+            "sub": "12 dicembre",
             "style": "pink",
             "pos": 93
           }
@@ -319,14 +319,13 @@
       "settings": {
         "kicker": "Chianni → Milano · 390 km",
         "title": "Si parte",
-        "text": "Dal Ranch di Chianni al Market di Milano. Finestrini giù, maglie al vento: scorri e portaci là.",
+        "text": "Dal Ranch di Chianni a Milano. Finestrini giù, maglie al vento: scorri e portaci là.",
         "places": "Chianni · Il Ranch,Valdera,FI-PI-LI,Firenze,A1 · Appennino,Bologna,Emilia,Milano",
         "km": 390,
         "length": 325,
         "theme": "light",
         "show_without_video": true
-      },
-      "disabled": true
+      }
     },
     "reel": {
       "type": "brand-reel",
@@ -667,74 +666,201 @@
     },
     "bigvideo": {
       "type": "video-big",
-      "settings": {
-        "title_1": "Drop",
-        "title_2": "Snow",
-        "place": "Chianni · Dicembre 2026",
-        "length": 240,
-        "video": "shopify://files/videos/tb-snow-grande.mp4"
-      },
       "blocks": {
+        "c1": {
+          "type": "chapter",
+          "settings": {
+            "start": 0,
+            "title": "L'anello",
+            "sub": "Team Butti, in ferro."
+          }
+        },
+        "c2": {
+          "type": "chapter",
+          "settings": {
+            "start": 2.5,
+            "title": "Il prato",
+            "sub": "Chianni, prima corsa. 00 e 62."
+          }
+        },
+        "c3": {
+          "type": "chapter",
+          "settings": {
+            "start": 6,
+            "title": "La strada",
+            "sub": "Valdera: asfalto, gas, specchietto."
+          }
+        },
+        "c4": {
+          "type": "chapter",
+          "settings": {
+            "start": 10,
+            "title": "Una ruota sola",
+            "sub": "Nessuno ha detto di scendere."
+          }
+        },
+        "c5": {
+          "type": "chapter",
+          "settings": {
+            "start": 12,
+            "title": "La tavola",
+            "sub": "Dalla moto alla neve. Stessa crew."
+          }
+        },
+        "c6": {
+          "type": "chapter",
+          "settings": {
+            "start": 14,
+            "title": "Sotto la Jeep",
+            "sub": "Riposino, in maglia."
+          }
+        },
+        "c7": {
+          "type": "chapter",
+          "settings": {
+            "start": 16,
+            "title": "La crew",
+            "sub": "Tutti a piedi. Ultimo giro."
+          }
+        },
         "k1": {
           "type": "sticker",
           "settings": {
-            "text": "Drop Snow 12.12",
-            "size": 200,
-            "x": 6,
-            "y": 14,
-            "rotate": -7
+            "from": 0.3,
+            "to": 2.4,
+            "text": "Team Butti",
+            "size": 210,
+            "x": 66,
+            "y": 12,
+            "rotate": 6,
+            "image": "shopify://shop_images/tb-sticker-team-butti-groovy.png"
           }
         },
         "k2": {
           "type": "sticker",
           "settings": {
-            "image": "shopify://shop_images/tb-sticker-team-butti-groovy.png",
-            "text": "Team Butti",
-            "size": 190,
-            "x": 72,
-            "y": 8,
-            "rotate": 6
+            "from": 2.8,
+            "to": 5.8,
+            "text": "Merde 00",
+            "size": 150,
+            "x": 8,
+            "y": 18,
+            "rotate": -6
           }
         },
         "k3": {
           "type": "sticker",
           "settings": {
-            "image": "shopify://shop_images/tb-sticker-soldatino-skate.png",
-            "text": "Merde",
-            "size": 160,
-            "x": 84,
-            "y": 46,
-            "rotate": -5
+            "from": 3.6,
+            "to": 5.9,
+            "text": "Merde 62",
+            "size": 150,
+            "x": 62,
+            "y": 30,
+            "rotate": 5
           }
         },
         "k4": {
           "type": "sticker",
           "settings": {
-            "text": "Moto + neve",
-            "size": 200,
-            "x": 8,
-            "y": 62,
-            "rotate": 5
+            "from": 6.3,
+            "to": 9.8,
+            "text": "Pigboy",
+            "size": 150,
+            "x": 74,
+            "y": 10,
+            "rotate": 7,
+            "image": "shopify://shop_images/tb-sticker-pigboy.png"
           }
         },
         "k5": {
           "type": "sticker",
           "settings": {
-            "text": "00 · 62",
+            "from": 10.2,
+            "to": 11.9,
+            "text": "Impenna!",
+            "size": 170,
+            "x": 10,
+            "y": 16,
+            "rotate": -5
+          }
+        },
+        "k6": {
+          "type": "sticker",
+          "settings": {
+            "from": 12.2,
+            "to": 13.9,
+            "text": "Snowboard",
+            "size": 170,
+            "x": 72,
+            "y": 14,
+            "rotate": -8,
+            "image": "shopify://shop_images/tb-sticker-soldatino-skate.png"
+          }
+        },
+        "k7": {
+          "type": "sticker",
+          "settings": {
+            "from": 14.2,
+            "to": 15.9,
+            "text": "Riposino",
             "size": 130,
-            "x": 44,
-            "y": 70,
+            "x": 80,
+            "y": 12,
+            "rotate": 8,
+            "image": "shopify://shop_images/tb-sticker-dito-medio.png"
+          }
+        },
+        "k9": {
+          "type": "sticker",
+          "settings": {
+            "from": 16.3,
+            "to": 19.7,
+            "text": "Team Butti Merde",
+            "size": 180,
+            "x": 70,
+            "y": 12,
+            "rotate": 6,
+            "image": "shopify://shop_images/tb-sticker-team-butti-merde.png"
+          }
+        },
+        "k10": {
+          "type": "sticker",
+          "settings": {
+            "from": 16.6,
+            "to": 19.7,
+            "text": "Stessa crew",
+            "size": 170,
+            "x": 8,
+            "y": 18,
             "rotate": -4
           }
         }
       },
       "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
         "k1",
         "k2",
         "k3",
         "k4",
-        "k5"
-      ]
+        "k5",
+        "k6",
+        "k7",
+        "k9",
+        "k10"
+      ],
+      "settings": {
+        "video": "shopify://files/videos/tb-snow-grande.mp4",
+        "label": "Team Butti · Chianni · Dicembre 2026",
+        "tagline": "Moto · Neve · Strada",
+        "length": 300
+      }
     },
     "skilift": {
       "type": "skilift",
@@ -788,39 +914,6 @@
             "date": "Novembre 2026",
             "bubbles": "Maglia nuova, gas aperto."
           }
-        },
-        "t1": {
-          "type": "sticker",
-          "settings": {
-            "image": "shopify://shop_images/tb-sticker-soldatino-skate.png",
-            "text": "Team Butti",
-            "size": 150,
-            "x": 4,
-            "y": 58,
-            "rotate": -8
-          }
-        },
-        "t2": {
-          "type": "sticker",
-          "settings": {
-            "image": "shopify://shop_images/tb-sticker-dito-medio.png",
-            "text": "Team Butti",
-            "size": 130,
-            "x": 84,
-            "y": 16,
-            "rotate": 9
-          }
-        },
-        "t3": {
-          "type": "sticker",
-          "settings": {
-            "image": "shopify://shop_images/tb-sticker-pigboy.png",
-            "text": "Team Butti",
-            "size": 130,
-            "x": 88,
-            "y": 62,
-            "rotate": -6
-          }
         }
       },
       "block_order": [
@@ -828,10 +921,7 @@
         "l2",
         "l3",
         "l4",
-        "l5",
-        "t1",
-        "t2",
-        "t3"
+        "l5"
       ],
       "settings": {
         "kicker": "Girato da noi · nessun attore",
@@ -840,7 +930,7 @@
         "alt_label": "Quota",
         "cta_label": "Shop il drop",
         "cta_link": "/collections/drop-snow",
-        "length": 340
+        "length": 360
       }
     }
   },
@@ -850,9 +940,8 @@
     "bigvideo",
     "drop",
     "skilift",
-    "reel",
-    "cadillac",
     "manifesto",
+    "cadillac",
     "crew",
     "insta",
     "story",
