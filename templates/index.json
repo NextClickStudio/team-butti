@@ -408,7 +408,8 @@
         "autoplay_next": 8,
         "scroll_hint": "Scorri giù",
         "title_1": "Girato",
-        "title_2": "da noi"
+        "title_2": "da noi",
+        "show_sound": false
       }
     },
     "crew": {
@@ -631,7 +632,7 @@
             "title": "Send it",
             "place": "Snowpark",
             "date": "Dicembre 2026",
-            "bubbles": "\"Backflip? Ci sta, frate.\""
+            "bubbles": "\"360? Ci sta, fradel.\""
           }
         },
         "l2": {
