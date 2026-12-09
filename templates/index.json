@@ -333,126 +333,83 @@
         "c1": {
           "type": "clip",
           "settings": {
-            "video": "shopify://files/videos/tb-snow-snow.mp4",
-            "title": "Send it",
-            "place": "Snowpark",
+            "video": "shopify://files/videos/tb-snow-grande.mp4",
+            "title": "Chianni",
+            "place": "Chianni",
             "date": "Dicembre 2026",
-            "bubbles": "\"Backflip? Ci sta, frate.\"|Drop Snow · 12.12"
+            "bubbles": "\"Senti che casino.\"|Merde 00, Merde 62.|Impenna e non scende più."
           }
         },
-        "c2": {
-          "type": "clip",
-          "settings": {
-            "video": "shopify://files/videos/tb-snow-impennate.mp4",
-            "title": "Una ruota sola",
-            "place": "Chianni",
-            "date": "Novembre 2026",
-            "bubbles": "\"Impenna e non scende più.\"|Teo, guarda avanti."
-          }
-        },
-        "c3": {
-          "type": "clip",
-          "settings": {
-            "video": "shopify://files/videos/tb-snow-sottomacchina.mp4",
-            "title": "Sotto la Jeep",
-            "place": "Chianni",
-            "date": "Novembre 2026",
-            "bubbles": "Riposino.|Il fango non si lava."
-          }
-        },
-        "c4": {
-          "type": "clip",
-          "settings": {
-            "video": "shopify://files/videos/tb-snow-villa.mp4",
-            "title": "La villa",
-            "place": "Chianni",
-            "date": "Novembre 2026",
-            "bubbles": "Sole, pranzo e merde.|\"Quanto siamo belli.\""
-          }
-        },
-        "c5": {
-          "type": "clip",
-          "settings": {
-            "video": "shopify://files/videos/tb-snow-fitleo.mp4",
-            "title": "Fit check",
-            "place": "Chianni",
-            "date": "Novembre 2026",
-            "bubbles": "Maglia nuova, gas aperto.|Dopo tocca a te."
-          }
-        },
-        "stk2": {
-          "type": "sticker",
-          "settings": {
-            "image": "shopify://shop_images/tb-sticker-toyoda.png",
-            "size": 200
-          }
-        },
-        "stk3": {
-          "type": "sticker",
-          "settings": {
-            "image": "shopify://shop_images/tb-sticker-im-loving-it.png",
-            "size": 160
-          }
-        },
-        "stk4": {
+        "stk1": {
           "type": "sticker",
           "settings": {
             "image": "shopify://shop_images/tb-sticker-team-butti-groovy.png",
             "size": 190
           }
         },
-        "stk5": {
+        "stk2": {
           "type": "sticker",
           "settings": {
             "image": "shopify://shop_images/tb-sticker-pigboy.png",
             "size": 130
           }
         },
-        "stk6": {
-          "type": "sticker",
-          "settings": {
-            "image": "shopify://shop_images/tb-sticker-dito-medio.png",
-            "size": 130
-          }
-        },
-        "stk7": {
+        "stk3": {
           "type": "sticker",
           "settings": {
             "image": "shopify://shop_images/tb-sticker-soldatino-skate.png",
             "size": 150
           }
         },
-        "stk8": {
+        "stk4": {
+          "type": "sticker",
+          "settings": {
+            "image": "shopify://shop_images/tb-sticker-dito-medio.png",
+            "size": 130
+          }
+        },
+        "stk5": {
           "type": "sticker",
           "settings": {
             "image": "shopify://shop_images/tb-sticker-team-butti-merde.png",
             "size": 150
           }
+        },
+        "stk6": {
+          "type": "sticker",
+          "settings": {
+            "image": "shopify://shop_images/tb-sticker-toyoda.png",
+            "size": 200
+          }
+        },
+        "stk7": {
+          "type": "sticker",
+          "settings": {
+            "image": "shopify://shop_images/tb-sticker-im-loving-it.png",
+            "size": 160
+          }
         }
       },
       "block_order": [
         "c1",
-        "c2",
-        "c3",
-        "c4",
-        "c5",
+        "stk1",
         "stk2",
         "stk3",
         "stk4",
         "stk5",
         "stk6",
-        "stk7",
-        "stk8"
+        "stk7"
       ],
       "settings": {
         "kicker": "Girato da noi · nessun attore",
         "cta_label": "Shop il drop",
         "cta_note": "Gratis in Italia da 100€",
-        "length": 130,
+        "length": 240,
         "autoplay_next": 8,
-        "scroll_hint": "Scorri giù"
-      },
-      "disabled": true
+        "scroll_hint": "Scorri giù",
+        "title_1": "Girato",
+        "title_2": "da noi"
+      }
     },
     "crew": {
       "type": "crew-wall",
@@ -860,7 +817,8 @@
         "label": "Team Butti · Chianni · Dicembre 2026",
         "tagline": "Moto · Neve · Strada",
         "length": 300
-      }
+      },
+      "disabled": true
     },
     "skilift": {
       "type": "skilift",
@@ -937,7 +895,7 @@
   "order": [
     "hero",
     "tapes",
-    "bigvideo",
+    "reel",
     "drop",
     "skilift",
     "manifesto",
