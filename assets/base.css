@@ -1529,17 +1529,20 @@ a:hover .dt__s,.sec__title:hover .dt__s{animation-duration:.6s}
 @media(prefers-reduced-motion:reduce){.lockmini,.lockmini__dot,.lockbig__k svg{animation:none}.lockbig__b b.lk-tick{animation:none}}
 .is-locked .card .stamp:not(.lockmini){display:none}
 
-/* ===== v2.8.1: "vedo non vedo" while the drop is locked: black and white pixel silhouettes that glitch, names redacted ===== */
-.is-locked .card__m>.flip,.is-locked .card__m>.hang{filter:url(#tb-pix) grayscale(1) brightness(.22) contrast(2.2);animation:lockpeek 6s steps(1,end) infinite;animation-delay:calc(var(--k,0) * -.9s);image-rendering:pixelated}
+/* ===== v2.8.1: "vedo non vedo" while the drop is locked: dark blurred silhouettes with a glitch flicker; no hover, no flip, names and prices redacted ===== */
+.is-locked .card{pointer-events:none}
+.is-locked .card:hover .flip,.is-locked .card:focus-visible .flip,.is-locked .card:hover .glare{transform:none;opacity:0}
+.is-locked .card__m>.flip,.is-locked .card__m>.hang{filter:brightness(.16) contrast(1.25) blur(5px) saturate(.4);animation:lockpeek 5s steps(1,end) infinite;animation-delay:calc(var(--k,0) * -.7s)}
 .is-locked .card:nth-child(9n+1){--k:1}.is-locked .card:nth-child(9n+2){--k:4}.is-locked .card:nth-child(9n+3){--k:2}.is-locked .card:nth-child(9n+4){--k:7}.is-locked .card:nth-child(9n+5){--k:5}.is-locked .card:nth-child(9n+6){--k:3}.is-locked .card:nth-child(9n+7){--k:8}.is-locked .card:nth-child(9n+8){--k:6}.is-locked .card:nth-child(9n+9){--k:9}
-.is-locked .card:hover .card__m>.flip,.is-locked .card:hover .card__m>.hang{filter:url(#tb-pix) grayscale(1) brightness(.5) contrast(2.4);animation-play-state:paused}
-.is-locked .card__i b,.is-locked .card__i .price,.is-locked .card__i span{color:transparent!important;background:var(--ink,#111);user-select:none;display:inline-block;line-height:1;border-radius:0;pointer-events:none}
+.is-locked .card__i b,.is-locked .card__i .price,.is-locked .card__i span{color:transparent!important;background:var(--ink,#111);user-select:none;display:inline-block;line-height:1;filter:blur(1.5px)}
 .is-locked .card__i .price{width:4.5em}
 @keyframes lockpeek{
-  0%,60%{filter:url(#tb-pix) grayscale(1) brightness(.22) contrast(2.2)}
-  62%{filter:url(#tb-pix) grayscale(1) brightness(.75) contrast(2.6)}
-  64%{filter:url(#tb-pix) grayscale(1) brightness(.22) contrast(2.2);transform:translateX(5px)}
-  66%{filter:url(#tb-pix) grayscale(1) brightness(.6) contrast(2.6);transform:translateX(-4px)}
-  68%,100%{filter:url(#tb-pix) grayscale(1) brightness(.22) contrast(2.2);transform:none}
+  0%,58%{filter:brightness(.16) contrast(1.25) blur(5px) saturate(.4);transform:none}
+  59%{filter:brightness(.38) contrast(1.3) blur(4px) saturate(.4) hue-rotate(90deg);transform:translateX(7px) skewX(-6deg)}
+  60%{filter:brightness(.16) contrast(1.25) blur(6px) saturate(.4);transform:translateX(-6px)}
+  61%{filter:brightness(.5) contrast(1.4) blur(3px) saturate(.5) hue-rotate(-70deg);transform:translateX(4px) skewX(5deg)}
+  62%{filter:brightness(.16) contrast(1.25) blur(5px) saturate(.4);transform:none}
+  74%{filter:brightness(.32) contrast(1.3) blur(4px) saturate(.4);transform:translateX(-3px)}
+  75%,100%{filter:brightness(.16) contrast(1.25) blur(5px) saturate(.4);transform:none}
 }
 @media(prefers-reduced-motion:reduce){.is-locked .card__m>.flip,.is-locked .card__m>.hang{animation:none}}
