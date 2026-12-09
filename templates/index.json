@@ -6,46 +6,46 @@
         "v1": {
           "type": "vibe",
           "settings": {
-            "name": "Pink Market",
-            "bg": "#FF2E93",
+            "name": "Ghiaccio",
+            "bg": "#8EC9FF",
             "fg": "#0D0D0D",
             "pattern": "halftone",
             "jersey_1": "#ff2e93,#0d0d0d,#f4f1ea,#0d0d0d",
             "jersey_2": "#f4f1ea,#0d0d0d,#9a9a9a,#0d0d0d",
             "jersey_3": "#39ff14,#ff2e93,#0d0d0d,#ff2e93",
-            "photo_1": "shopify://shop_images/longsleeve-pussy-wagon-fuxia-1.png",
-            "photo_2": "shopify://shop_images/fogliage-motocross-tree-camu-1.png",
-            "photo_3": "shopify://shop_images/longsleeve-uniporn-nero-2.png"
+            "photo_1": "shopify://shop_images/tb-maglia-hockey-merde00-bluette-front.png",
+            "photo_2": "shopify://shop_images/tb-maglia-cross-merde62-bianco-front.png",
+            "photo_3": "shopify://shop_images/tb-maglia-hockey-merde00-bianco-front.png"
           }
         },
         "v2": {
           "type": "vibe",
           "settings": {
-            "name": "Leopardo",
-            "bg": "#E0A54A",
+            "name": "Neve",
+            "bg": "#F4F1EA",
             "fg": "#0D0D0D",
-            "pattern": "leopard",
+            "pattern": "halftone",
             "jersey_1": "#0d0d0d,#ff6a13,#f4f1ea,#ff6a13",
             "jersey_2": "#f4f1ea,#0d0d0d,#9a9a9a,#0d0d0d",
             "jersey_3": "#ff2e93,#0d0d0d,#f4f1ea,#0d0d0d",
-            "photo_1": "shopify://shop_images/hoodie-pigboy-nero-2.png",
-            "photo_2": "shopify://shop_images/longsleeve-toy-soldier-bluette-1.png",
-            "photo_3": "shopify://shop_images/longsleeve-bandoliera-bianco-ottico-1.png"
+            "photo_1": "shopify://shop_images/tb-maglia-cross-merde62-nero-front.png",
+            "photo_2": "shopify://shop_images/tb-maglia-hockey-merde00-nero-front.png",
+            "photo_3": "shopify://shop_images/tb-maglia-cross-merde62-bianco-rosso-front.png"
           }
         },
         "v3": {
           "type": "vibe",
           "settings": {
-            "name": "Giallo MX",
-            "bg": "#FFD400",
-            "fg": "#E3191B",
+            "name": "Fluo",
+            "bg": "#FF2E93",
+            "fg": "#0D0D0D",
             "pattern": "halftone",
             "jersey_1": "#f4f1ea,#e3191b,#1d3fbf,#e3191b",
             "jersey_2": "#ffd400,#e3191b,#0d0d0d,#e3191b",
             "jersey_3": "#1d3fbf,#1d3fbf,#e3191b,#f4f1ea",
-            "photo_1": "shopify://shop_images/longsleeve-volgswagen-blue-navy-1.png",
-            "photo_2": "shopify://shop_images/longsleeve-pussy-wagon-nero-2.png",
-            "photo_3": "shopify://shop_images/longsleeve-toy-soldier-verde-militare-1.png"
+            "photo_1": "shopify://shop_images/tb-maglia-hockey-merde00-verde-front.png",
+            "photo_2": "shopify://shop_images/tb-maglia-cross-merde62-bluette-giallo-front.png",
+            "photo_3": "shopify://shop_images/tb-maglia-hockey-merde00-giallo-front.png"
           }
         },
         "j1": {
@@ -85,19 +85,22 @@
         "j3"
       ],
       "settings": {
-        "kicker": "",
+        "kicker": "Drop Snow · 12.12",
         "route_from": "",
         "route_to": "",
         "badge_text": "TEAM BUTTI ★ CHIANNI ★ MILANO ★ MERDE ★ ",
         "button_label": "",
         "count_label": "",
         "hint": "",
-        "show_shop": false
+        "show_shop": true
       }
     },
     "tapes": {
       "type": "tapes",
-      "settings": {}
+      "settings": {
+        "text_a": "Team Butti ★ Drop Snow · 12 dicembre",
+        "text_b": "Hockey · MX · Merde ● Pezzi contati"
+      }
     },
     "manifesto": {
       "type": "manifesto",
@@ -214,8 +217,8 @@
         "f2": {
           "type": "fact",
           "settings": {
-            "value": "26.09",
-            "label": "Market Milano"
+            "value": "12.12",
+            "label": "Drop Snow"
           }
         },
         "f3": {
@@ -228,8 +231,8 @@
         "f4": {
           "type": "fact",
           "settings": {
-            "value": "07.11",
-            "label": "Market Milano"
+            "value": "09",
+            "label": "Maglie, pezzi contati"
           }
         }
       },
@@ -294,6 +297,15 @@
             "style": "city",
             "pos": 76
           }
+        },
+        "sign-market": {
+          "type": "sign",
+          "settings": {
+            "title": "Drop",
+            "sub": "Snow",
+            "style": "pink",
+            "pos": 93
+          }
         }
       },
       "block_order": [
@@ -301,7 +313,8 @@
         "sign-fipili",
         "sign-a1",
         "sign-mi",
-        "sign-city"
+        "sign-city",
+        "sign-market"
       ],
       "settings": {
         "kicker": "Chianni → Milano · 390 km",
@@ -312,7 +325,8 @@
         "length": 325,
         "theme": "light",
         "show_without_video": true
-      }
+      },
+      "disabled": true
     },
     "reel": {
       "type": "brand-reel",
@@ -320,58 +334,51 @@
         "c1": {
           "type": "clip",
           "settings": {
-            "video": "shopify://files/videos/tb-reel-deville.mp4",
-            "title": "La DeVille",
-            "place": "Milano",
-            "date": "Settembre 2026",
-            "bubbles": "Partita da Chianni.|\"Fa paura.\"|\"Alla Joker, frate.\""
+            "video": "shopify://files/videos/tb-snow-snow.mp4",
+            "title": "Send it",
+            "place": "Snowpark",
+            "date": "Dicembre 2026",
+            "bubbles": "\"Backflip? Ci sta, frate.\"|Drop Snow · 12.12"
           }
         },
         "c2": {
           "type": "clip",
           "settings": {
-            "video": "shopify://files/videos/tb-reel-targa.mp4",
-            "title": "Los Angeles?",
-            "place": "Milano",
-            "date": "Settembre 2026",
-            "bubbles": "\"Il portatarga? Los Angeles, in gotico.\"|Non siamo nati a Los Angeles."
+            "video": "shopify://files/videos/tb-snow-impennate.mp4",
+            "title": "Una ruota sola",
+            "place": "Chianni",
+            "date": "Novembre 2026",
+            "bubbles": "\"Impenna e non scende più.\"|Teo, guarda avanti."
           }
         },
         "c3": {
           "type": "clip",
           "settings": {
-            "video": "shopify://files/videos/tb-reel-leopardo.mp4",
-            "title": "Leopardo",
-            "place": "Interni",
-            "date": "DeVille '66",
-            "bubbles": "Leopardo ovunque.|Anche sul cruscotto."
+            "video": "shopify://files/videos/tb-snow-sottomacchina.mp4",
+            "title": "Sotto la Jeep",
+            "place": "Chianni",
+            "date": "Novembre 2026",
+            "bubbles": "Riposino.|Il fango non si lava."
           }
         },
         "c4": {
           "type": "clip",
           "settings": {
-            "video": "shopify://files/videos/tb-reel-volante.mp4",
-            "title": "Al volante",
-            "place": "Milano",
-            "date": "Settembre 2026",
-            "bubbles": "Finestrini giù.|Il resto è in movimento."
+            "video": "shopify://files/videos/tb-snow-villa.mp4",
+            "title": "La villa",
+            "place": "Chianni",
+            "date": "Novembre 2026",
+            "bubbles": "Sole, pranzo e merde.|\"Quanto siamo belli.\""
           }
         },
         "c5": {
           "type": "clip",
           "settings": {
-            "video": "shopify://files/videos/tb-reel-milano.mp4",
-            "title": "Milano",
-            "place": "Milano",
-            "date": "26.09.2026",
-            "bubbles": "\"Tira fuori un fumo nero, frate.\"|Prossima fermata: il Market."
-          }
-        },
-        "stk1": {
-          "type": "sticker",
-          "settings": {
-            "image": "shopify://shop_images/tb-sticker-hot-milfs.png",
-            "size": 210
+            "video": "shopify://files/videos/tb-snow-fitleo.mp4",
+            "title": "Fit check",
+            "place": "Chianni",
+            "date": "Novembre 2026",
+            "bubbles": "Maglia nuova, gas aperto.|Dopo tocca a te."
           }
         },
         "stk2": {
@@ -430,7 +437,6 @@
         "c3",
         "c4",
         "c5",
-        "stk1",
         "stk2",
         "stk3",
         "stk4",
@@ -441,8 +447,8 @@
       ],
       "settings": {
         "kicker": "Girato da noi · nessun attore",
-        "cta_label": "",
-        "cta_note": "",
+        "cta_label": "Shop il drop",
+        "cta_note": "Gratis in Italia da 100€",
         "length": 130,
         "autoplay_next": 8,
         "scroll_hint": "Scorri giù"
@@ -454,36 +460,36 @@
         "p01": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-01.jpg",
-            "caption": "La crew e la DeVille"
+            "image": "shopify://shop_images/tb-snow-6810.jpg",
+            "caption": "Tutta una ruota"
           }
         },
         "p02": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-02.jpg",
-            "caption": "Senza maglia, gas aperto"
+            "image": "shopify://shop_images/tb-snow-7402.jpg",
+            "caption": "La crew, tutta"
           }
         },
         "p03": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-03.jpg",
-            "caption": "Cadillac DeVille '66"
+            "image": "shopify://shop_images/tb-snow-6730.jpg",
+            "caption": "Il cielo è di chi impenna"
           }
         },
         "p04": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-04.jpg",
-            "caption": "La bandiera la porta lei"
+            "image": "shopify://shop_images/tb-snow-pol-03.jpg",
+            "caption": "Arancio, sempre"
           }
         },
         "p05": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-05.jpg",
-            "caption": "Interni leopardati, ovvio"
+            "image": "shopify://shop_images/tb-snow-6755.jpg",
+            "caption": "Rosso fuoco"
           }
         },
         "s1": {
@@ -498,71 +504,78 @@
         "p06": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-06.jpg",
-            "caption": "Anche il cavallo ha il cappellino"
+            "image": "shopify://shop_images/tb-snow-6789.jpg",
+            "caption": "Merde X camu"
           }
         },
         "p07": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-07.jpg",
-            "caption": "MERDE X"
+            "image": "shopify://shop_images/tb-snow-pol-01.jpg",
+            "caption": "Blu e vento, Toscana"
           }
         },
         "p08": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-08.jpg",
-            "caption": "Numero 45"
+            "image": "shopify://shop_images/tb-snow-6820.jpg",
+            "caption": "Merde X in strada"
           }
         },
         "p09": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-09.jpg",
-            "caption": "Pieno e si parte"
+            "image": "shopify://shop_images/tb-snow-6832.jpg",
+            "caption": "Blu al tramonto"
           }
         },
         "p10": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-10.jpg",
-            "caption": "Il guardiano"
+            "image": "shopify://shop_images/tb-snow-6969.jpg",
+            "caption": "Gas, fango, camu"
           }
         },
         "p11": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-11.jpg",
-            "caption": "Milano in maglia rossa"
+            "image": "shopify://shop_images/tb-snow-pol-08.jpg",
+            "caption": "Occhiali e cappuccio"
           }
         },
         "p12": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-12.jpg",
-            "caption": "Luna park"
+            "image": "shopify://shop_images/tb-snow-7027.jpg",
+            "caption": "Rosso e nero"
           }
         },
         "p13": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-13.jpg",
-            "caption": "Team Butti Merde"
+            "image": "shopify://shop_images/tb-snow-7039.jpg",
+            "caption": "Mani in alto"
           }
         },
         "p14": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-14.jpg",
-            "caption": "Bomber verde"
+            "image": "shopify://shop_images/tb-snow-pol-09.jpg",
+            "caption": "Neve? Quasi"
           }
         },
         "p15": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-15.jpg",
-            "caption": "Rosa e verde"
+            "image": "shopify://shop_images/tb-snow-7054.jpg",
+            "caption": "Merde 62 sulla ruota"
+          }
+        },
+        "p16": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tb-snow-7409.jpg",
+            "caption": "Prima della corsa"
           }
         },
         "s2": {
@@ -574,46 +587,74 @@
             "style": "e"
           }
         },
-        "p16": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/tb-crew-16.jpg",
-            "caption": "I ❤ Team Butti"
-          }
-        },
         "p17": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-17.jpg",
-            "caption": "Polamalu"
+            "image": "shopify://shop_images/tb-snow-6943.jpg",
+            "caption": "Fluo 00"
           }
         },
         "p18": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-18.jpg",
-            "caption": "La moneta"
+            "image": "shopify://shop_images/tb-snow-pol-05.jpg",
+            "caption": "Pausa al sole"
           }
         },
         "p19": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-19.jpg",
-            "caption": "Al mare col cappellino"
+            "image": "shopify://shop_images/tb-snow-7000.jpg",
+            "caption": "Verde fluo, ruota su"
           }
         },
         "p20": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-20.jpg",
-            "caption": "Sotto il palco"
+            "image": "shopify://shop_images/tb-snow-7145.jpg",
+            "caption": "00 a tutta"
           }
         },
         "p21": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/tb-crew-21.jpg",
-            "caption": "Milano, numero 10"
+            "image": "shopify://shop_images/tb-snow-pol-11.jpg",
+            "caption": "Bianco e arancio"
+          }
+        },
+        "p22": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tb-snow-7314.jpg",
+            "caption": "In due, in fila"
+          }
+        },
+        "p23": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tb-snow-7404.jpg",
+            "caption": "La Yaris verde militare"
+          }
+        },
+        "p24": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tb-snow-pol-12.jpg",
+            "caption": "Occhi su, dita giù"
+          }
+        },
+        "p25": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tb-snow-chianni-05.jpg",
+            "caption": "Lavaggio moto"
+          }
+        },
+        "p26": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/tb-snow-chianni-12.jpg",
+            "caption": "Fango addosso"
           }
         }
       },
@@ -634,13 +675,18 @@
         "p13",
         "p14",
         "p15",
-        "s2",
         "p16",
+        "s2",
         "p17",
         "p18",
         "p19",
         "p20",
-        "p21"
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26"
       ],
       "settings": {}
     },
@@ -651,12 +697,74 @@
         "handle": "",
         "style": "pink"
       }
+    },
+    "drop": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Drop",
+        "title_outline": "Snow",
+        "limit": 9,
+        "show_tabs": false,
+        "link_label": "Vedi tutto il drop →",
+        "collection": "drop-snow",
+        "soon_kicker": "Drop",
+        "soon_title": "Snow",
+        "soon_text": "12 dicembre. Nove maglie, pezzi contati. Tieni d'occhio Instagram."
+      }
+    },
+    "bigvideo": {
+      "type": "video-big",
+      "settings": {
+        "title_1": "Drop",
+        "title_2": "Snow",
+        "place": "Chianni · Dicembre 2026",
+        "length": 240
+      },
+      "blocks": {
+        "k1": {
+          "type": "sticker",
+          "settings": {
+            "text": "Drop Snow 12.12",
+            "size": 200,
+            "x": 6,
+            "y": 14,
+            "rotate": -7
+          }
+        },
+        "k2": {
+          "type": "sticker",
+          "settings": {
+            "text": "Team Butti",
+            "size": 160,
+            "x": 72,
+            "y": 12,
+            "rotate": 6
+          }
+        },
+        "k3": {
+          "type": "sticker",
+          "settings": {
+            "text": "Send it",
+            "size": 160,
+            "x": 78,
+            "y": 52,
+            "rotate": -5
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3"
+      ]
     }
   },
   "order": [
     "hero",
-    "reel",
     "tapes",
+    "drop",
+    "reel",
+    "bigvideo",
     "cadillac",
     "manifesto",
     "crew",

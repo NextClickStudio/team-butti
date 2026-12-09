@@ -1,0 +1,55 @@
+{%- comment -%}
+  Big horizontal video (replaces the Cadillac road in the Drop Snow theme). Pinned full screen while you scroll:
+  the frame opens from a rounded card to the whole screen, the headline slides, stickers pop in one after the other.
+  Live store: hidden until a video is set. Theme editor: placeholder shown.
+{%- endcomment -%}
+{%- assign stickers = section.blocks | where: 'type', 'sticker' -%}
+{%- if section.settings.video != blank or request.design_mode -%}
+<section class="vbig" id="vbig" data-tb="vbig" style="height: {{ section.settings.length }}vh">
+  <div class="vbig__s">
+    <div class="vbig__frame" data-vbig-frame>
+      {%- if section.settings.video != blank -%}
+        {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '1600x', class: 'vbig__v' }}
+      {%- else -%}
+        <div class="vbig__empty">Carica il video orizzontale</div>
+      {%- endif -%}
+      <div class="vbig__shade"></div>
+      <div class="vbig__hud" aria-hidden="true"><i></i>REC · {{ section.settings.place | escape }}</div>
+      <h2 class="vbig__t d" data-vbig-t><span>{{ section.settings.title_1 | escape }}</span><span class="vbig__t--out">{{ section.settings.title_2 | escape }}</span></h2>
+      {%- for st in stickers -%}
+        <span class="vbig__stk" data-vbig-stk style="--x: {{ st.settings.x }}%; --y: {{ st.settings.y }}%; --r: {{ st.settings.rotate }}deg; --w: {{ st.settings.size }}px" {{ st.shopify_attributes }}>
+          {%- if st.settings.image != blank -%}{{ st.settings.image | image_url: width: 500 | image_tag: alt: st.settings.text, loading: 'lazy' }}{%- else -%}<b>{{ st.settings.text | escape }}</b>{%- endif -%}
+        </span>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Video grande orizzontale",
+  "settings": [
+    { "type": "video", "id": "video", "label": "Video orizzontale" },
+    { "type": "text", "id": "title_1", "label": "Titolo", "default": "Drop" },
+    { "type": "text", "id": "title_2", "label": "Titolo (contorno)", "default": "Snow" },
+    { "type": "text", "id": "place", "label": "Luogo (HUD)", "default": "Chianni · Dicembre 2026" },
+    { "type": "range", "id": "length", "label": "Lunghezza dello scroll (vh)", "min": 150, "max": 400, "step": 10, "default": 240 }
+  ],
+  "blocks": [
+    {
+      "type": "sticker",
+      "name": "Sticker",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Immagine" },
+        { "type": "text", "id": "text", "label": "Testo (senza immagine)", "default": "Team Butti" },
+        { "type": "range", "id": "size", "label": "Larghezza", "min": 90, "max": 320, "step": 10, "default": 170, "unit": "px" },
+        { "type": "range", "id": "x", "label": "Posizione orizzontale", "min": 2, "max": 90, "step": 1, "default": 10, "unit": "%" },
+        { "type": "range", "id": "y", "label": "Posizione verticale", "min": 4, "max": 85, "step": 1, "default": 20, "unit": "%" },
+        { "type": "range", "id": "rotate", "label": "Rotazione", "min": -20, "max": 20, "step": 1, "default": -6, "unit": "°" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Video grande orizzontale" }]
+}
+{% endschema %}

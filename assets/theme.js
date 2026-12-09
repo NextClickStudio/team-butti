@@ -501,6 +501,17 @@
       });
     },
 
+    vbig: function (root) {
+      var fr = $('[data-vbig-frame]', root), t = $('[data-vbig-t]', root), stk = $$('[data-vbig-stk]', root);
+      function upd() {
+        var r = root.getBoundingClientRect(), tot = r.height - window.innerHeight, p = tot > 0 ? Math.max(0, Math.min(1, -r.top / tot)) : 1;
+        var o = Math.min(1, p / 0.35);
+        fr.style.setProperty('--o', o.toFixed(3));
+        if (t) t.style.setProperty('--tx', ((0.5 - p) * 18).toFixed(2) + 'vw');
+        stk.forEach(function (el, i) { el.classList.toggle('on', p > 0.3 + i * (0.6 / Math.max(1, stk.length))); });
+      }
+      window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+    },
     vscroll: function (root) {
       var video = $('video', root), bar = $('[data-vbar]', root), journey = $('[data-journey]', root);
       function progress() {
@@ -1237,8 +1248,8 @@
   }
 
   /* ---------------- loader + cursor ---------------- */
-  // opening: the Team Butti bike rides a motocross track drawn to fit the screen (whoops, kicker, jump over the pit,
-  // landing, finish arch), kicks up sand and leaves its ruts; at the finish the sand cloud covers everything and settles on the page
+  // opening: the Team Butti snowboarder rides a snow park track drawn to fit the screen (kicker, jump with a backflip and a grab,
+  // landing, finish arch), throws powder and leaves its line; at the finish the snow cloud covers everything and settles on the page
   function loader() {
     var l = $('#loader'); if (!l) return;
     var out = false, done = function () {
@@ -1250,83 +1261,80 @@
     lock(true);
     l.addEventListener('click', done);
     setTimeout(done, 6500);
-    var bike = $('[data-lbike]', l), fx = $('[data-lsand]', l), scene = $('[data-lscene]', l), art = $('[data-wb]', bike);
-    var W = l.clientWidth, H = l.clientHeight, bw = bike.offsetWidth, bh = bike.offsetHeight;
-    var WB = bw * +art.dataset.wb, CX = bw * +art.dataset.cx, GY = bh * +art.dataset.ground, u = bw;
+    var bike = $('[data-lbike]', l), fx = $('[data-lsand]', l), scene = $('[data-lscene]', l), art = $('.rider', bike);
+    var W = l.clientWidth, H = l.clientHeight, bw = bike.offsetWidth, bh = bw * 220 / 240;
+    var WB = bw * 0.62, CX = bw * 0.5, GY = bh * (206 / 220), u = bw;
     bike.style.transformOrigin = CX + 'px ' + GY + 'px';
-    // track: everything in px, scaled to the bike so the jump looks the same on a phone and on a big screen
+    // track: everything in px, scaled to the rider so the jump looks the same on a phone and on a big screen
     var y0 = H * (H > W * 1.1 ? 0.7 : 0.82), s = Math.min(1, W * 0.95 / (3.25 * u));
     l.style.setProperty('--ly', y0 + 'px');
-    var kL = 1.1 * u * s, kH = 0.36 * u * s, gap = 0.95 * u * s, lL = 1.2 * u * s, lH = 0.3 * u * s, face = 0.1 * u * s;
-    var lip = W * 0.42, k0 = lip - kL, l0 = lip + gap, l1 = l0 + lL, wa = 0.035 * u, wl = 0.42 * u;
+    var kL = 1.15 * u * s, kH = 0.4 * u * s, gap = 0.95 * u * s, lL = 1.2 * u * s, lH = 0.32 * u * s, face = 0.1 * u * s;
+    var lip = W * 0.42, k0 = lip - kL, l0 = lip + gap, l1 = l0 + lL;
     var sm = function (t) { return t * t * (3 - 2 * t); };
     var kick = function (x) { var t = (x - k0) / kL; return y0 - kH * t * t * (1.7 - 0.7 * t); };
     var lipY = kick(lip), lipSlope = (lipY - kick(lip - 2)) / 2;
-    // surface the wheels roll on; over the pit the kicker carries on as a straight line (front wheel already in the air)
     function g(x) {
-      if (x <= k0) return x > 0.04 * W && x < k0 - 0.35 * u ? y0 - wa * (1 - Math.cos(2 * Math.PI * (x - 0.04 * W) / wl)) / 2 : y0;
+      if (x <= k0) return y0;
       if (x <= lip) return kick(x);
       if (x < l0) return lipY + lipSlope * (x - lip);
       if (x < l1) return y0 - lH * (1 - sm((x - l0) / lL));
-      return x > l1 + 0.3 * u && x < W * 0.86 ? y0 - wa * (1 - Math.cos(2 * Math.PI * (x - l1 - 0.3 * u) / wl)) / 2 : y0;
+      return y0;
     }
-    // airborne from the moment the rear wheel leaves the lip until both wheels are back on the landing ramp
+    // airborne from the moment the board leaves the lip until it is back on the landing ramp
     var A = lip + WB / 2, B = l0 + Math.max(0.42 * lL, WB / 2 + 4);
-    var yA = lipY + lipSlope * WB / 2, yB = (g(B - WB / 2) + g(B + WB / 2)) / 2, peak = 0.5 * u * s * (H > W * 1.1 ? 2.1 : 1.15);
+    var yA = lipY + lipSlope * WB / 2, yB = (g(B - WB / 2) + g(B + WB / 2)) / 2, peak = 0.62 * u * s * (H > W * 1.1 ? 2.2 : 1.25);
     var aA = Math.atan(lipSlope), aB = Math.atan2(g(B + WB / 2) - g(B - WB / 2), WB);
     function pose(xc) {
       if (xc > A && xc < B) {
-        // the nose follows the flight path a little: up on the way out, down for the landing
-        var t = (xc - A) / (B - A), slope = Math.atan(((yB - yA) - peak * 4 * (1 - 2 * t)) / (B - A));
-        var lean = 0.3 * Math.max(-0.6, Math.min(0.6, slope)) * (1 - t * t);
-        return { y: yA + (yB - yA) * t - peak * 4 * t * (1 - t), a: aA + (aB - aA) * sm(t) + lean - 0.08 * Math.sin(Math.PI * t), air: true };
+        var t = (xc - A) / (B - A);
+        // a full backflip: the rider turns once around while the board follows the flight path
+        return { y: yA + (yB - yA) * t - peak * 4 * t * (1 - t), a: aA + (aB - aA) * t - 2 * Math.PI * sm(t), air: true, t: t };
       }
       var yr = g(xc - WB / 2), yf = g(xc + WB / 2);
-      return { y: (yr + yf) / 2, a: Math.atan2(yf - yr, WB), air: false };
+      return { y: (yr + yf) / 2, a: Math.atan2(yf - yr, WB), air: false, t: 0 };
     }
     // scene
-    var n = function (v) { return v.toFixed(1); }, ns = 'http://www.w3.org/2000/svg';
+    var n = function (v) { return v.toFixed(1); };
     var ground = 'M0 ' + n(H);
     for (var x = 0; x <= W; x += 6) {
       if (x > lip && x < l0) continue;
-      ground += 'L' + n(x) + ' ' + n(x > lip && x < l0 ? y0 : g(x));
+      ground += 'L' + n(x) + ' ' + n(g(x));
       if (x <= lip && x + 6 > lip) ground += 'L' + n(lip) + ' ' + n(lipY) + 'L' + n(lip + face) + ' ' + n(y0) + 'L' + n(l0 - face) + ' ' + n(y0) + 'L' + n(l0) + ' ' + n(g(l0));
     }
     ground += 'L' + n(W) + ' ' + n(H) + 'Z';
     var surf = function (from, to) { var d = ''; for (var x = from; x <= to; x += 6) d += (d ? 'L' : 'M') + n(x) + ' ' + n(g(x) + 0.03 * u); return d; };
     var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     var clods = '';
-    for (var q = 0; q < Math.round(W * (H - y0) / 2600); q++) clods += '<circle cx="' + n(rnd() * W) + '" cy="' + n(y0 + 16 + rnd() * (H - y0 - 20)) + '" r="' + n(1.5 + rnd() * 3) + '"/>';
-    var su = u / 300, as = Math.min(su * 1.5, W * 0.42 / 264), fin = Math.min(W * 0.86, W - 140 * as - 6), hay = k0 - 0.45 * u;
+    for (var q = 0; q < Math.round(W * (H - y0) / 3200); q++) clods += '<ellipse cx="' + n(rnd() * W) + '" cy="' + n(y0 + 16 + rnd() * (H - y0 - 20)) + '" rx="' + n(4 + rnd() * 9) + '" ry="' + n(1.5 + rnd() * 2.5) + '"/>';
+    var su = u / 300, as = Math.min(su * 1.5, W * 0.42 / 264), fin = Math.min(W * 0.86, W - 140 * as - 6), pine = k0 - 0.5 * u;
+    var tree = function (px, k) { return '<g transform="translate(' + n(px) + ' ' + n(g(px)) + ') scale(' + n(su * k) + ')"><path d="M-6 0V-14H6V0Z" fill="#5b3a1e" stroke="#0d0d0d" stroke-width="3"/><path d="M-34 -10L0 -78L34 -10Z" fill="#2f7d4f" stroke="#0d0d0d" stroke-width="4" stroke-linejoin="round"/><path d="M-26 -44L0 -104L26 -44Z" fill="#3a9560" stroke="#0d0d0d" stroke-width="4" stroke-linejoin="round"/><path d="M-12 -86L0 -104L12 -86Q0 -80 -12 -86Z" fill="#fff" stroke="#0d0d0d" stroke-width="2.5" stroke-linejoin="round"/></g>'; };
     var props =
       // start flag
-      '<g transform="translate(' + n(W * 0.03) + ' ' + n(g(W * 0.03)) + ') scale(' + n(su * 1.2) + ')"><path d="M0 0V-120" stroke="#0d0d0d" stroke-width="5"/><path d="M0 -120L64 -104L0 -88Z" fill="#ffd400" stroke="#0d0d0d" stroke-width="4" stroke-linejoin="round"/></g>' +
-      // tyre stack right of the finish, if the screen has room
-      (fin + 140 * as + 0.3 * u < W ? '<g transform="translate(' + n(fin + 140 * as + 0.2 * u) + ' ' + n(g(fin + 140 * as + 0.2 * u)) + ') scale(' + n(su * 1.3) + ')"><g fill="#1a1a1a" stroke="#0d0d0d" stroke-width="3"><rect x="-30" y="-17" width="60" height="18" rx="9"/><rect x="-28" y="-33" width="56" height="17" rx="8"/><rect x="-26" y="-49" width="52" height="17" rx="8"/></g><path d="M-22 -41h44M-24 -25h48" stroke="#ffd400" stroke-width="4"/></g>' : '') +
-      // hay bale with the 69 before the kicker, if the screen has room
-      (hay > W * 0.12 ? '<g transform="translate(' + n(hay) + ' ' + n(g(hay)) + ') scale(' + n(su * 1.3) + ')"><rect x="-40" y="-40" width="80" height="42" rx="9" fill="#e8c66f" stroke="#0d0d0d" stroke-width="3.5"/><path d="M-30 -29h60M-30 -17h60" stroke="#b98d35" stroke-width="2.5"/><rect x="-17" y="-36" width="34" height="26" fill="#f4f1ea" stroke="#0d0d0d" stroke-width="2.5"/><text x="0" y="-16" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="19" fill="#0d0d0d">69</text></g>' : '') +
-      // finish arch: the bike rides under it
-      '<g transform="translate(' + n(fin) + ' ' + n(y0) + ') scale(' + n(as) + ')"><path d="M-120 0V-200M120 0V-200" stroke="#0d0d0d" stroke-width="8"/><rect x="-132" y="-226" width="264" height="52" fill="#ff2e93" stroke="#0d0d0d" stroke-width="4"/><text x="0" y="-188" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="36" fill="#0d0d0d">TEAM BUTTI</text><g fill="#0d0d0d">' + (function () { var r = ''; for (var k = 0; k < 13; k++) r += '<rect x="' + n(-132 + k * 20.3) + '" y="' + (k % 2 ? -174 : -165) + '" width="20.3" height="9"/>'; return r; })() + '</g></g>';
+      '<g transform="translate(' + n(W * 0.03) + ' ' + n(g(W * 0.03)) + ') scale(' + n(su * 1.2) + ')"><path d="M0 0V-120" stroke="#0d0d0d" stroke-width="5"/><path d="M0 -120L64 -104L0 -88Z" fill="#ff2e93" stroke="#0d0d0d" stroke-width="4" stroke-linejoin="round"/></g>' +
+      (pine > W * 0.14 ? tree(pine, 1.25) : '') + (pine > W * 0.26 ? tree(pine - 0.55 * u, 0.95) : '') +
+      (fin + 140 * as + 0.45 * u < W ? tree(fin + 140 * as + 0.3 * u, 1.3) : '') +
+      // finish arch: the rider goes under it
+      '<g transform="translate(' + n(fin) + ' ' + n(y0) + ') scale(' + n(as) + ')"><path d="M-120 0V-200M120 0V-200" stroke="#0d0d0d" stroke-width="8"/><rect x="-132" y="-226" width="264" height="52" fill="#7cc7ff" stroke="#0d0d0d" stroke-width="4"/><text x="0" y="-188" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="36" fill="#0d0d0d">TEAM BUTTI</text><g fill="#0d0d0d">' + (function () { var r = ''; for (var k = 0; k < 13; k++) r += '<rect x="' + n(-132 + k * 20.3) + '" y="' + (k % 2 ? -174 : -165) + '" width="20.3" height="9"/>'; return r; })() + '</g></g>';
     scene.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     scene.innerHTML =
-      '<defs><linearGradient id="ldirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcb273"/><stop offset="1" stop-color="#9a6332"/></linearGradient></defs>' +
+      '<defs><linearGradient id="lsnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9d9ee"/></linearGradient></defs>' +
       props +
-      '<path d="' + ground + '" fill="url(#ldirt)" stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round"/>' +
-      '<g fill="rgba(90,52,20,.35)">' + clods + '</g>' +
-      '<path d="' + surf(0, lip) + surf(l0, W) + '" fill="none" stroke="#f0d39a" stroke-width="3" opacity=".8"/>';
-    // camera: track, ruts, shadow, bike and sand move together (zoom on the jump, shake on the landing)
+      '<path d="' + ground + '" fill="url(#lsnow)" stroke="#0d0d0d" stroke-width="5" stroke-linejoin="round"/>' +
+      '<g fill="rgba(110,160,200,.35)">' + clods + '</g>' +
+      '<path d="' + surf(0, lip) + surf(l0, W) + '" fill="none" stroke="#9cc6e6" stroke-width="3" opacity=".9"/>';
+    // camera: track, line, shadow, rider and powder move together (zoom on the jump, shake on the landing)
     var cam = document.createElement('div'); cam.className = 'loader__cam';
     l.insertBefore(cam, $('.loader__pano', l));
-    // ruts on their own layer, revealed behind the rear wheel by two opposite translations (no repaint per frame)
+    // the line the board draws in the snow, revealed behind the board by two opposite translations (no repaint per frame)
     var ruts = document.createElement('div'); ruts.className = 'loader__ruts';
-    ruts.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" focusable="false"><g fill="none" stroke="rgba(70,40,14,.55)" stroke-width="' + n(0.03 * u) + '" stroke-dasharray="' + n(0.06 * u) + ' ' + n(0.035 * u) + '"><path d="' + surf(0, lip) + '"/><path d="' + surf(B - WB / 2, W) + '"/></g></svg>';
+    ruts.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" focusable="false"><g fill="none" stroke="rgba(90,140,185,.6)" stroke-width="' + n(0.035 * u) + '" stroke-linecap="round"><path d="' + surf(0, lip) + '"/><path d="' + surf(B - WB / 2, W) + '"/></g></svg>';
     var rutsIn = ruts.firstChild;
     var shadow = document.createElement('div'); shadow.className = 'loader__shadow';
     var shW = WB * 1.3, shH = Math.max(8, WB * 0.16);
     shadow.style.width = n(shW) + 'px'; shadow.style.height = n(shH) + 'px';
     [$('.loader__pano', l), scene, ruts, shadow, bike, fx].forEach(function (el) { cam.appendChild(el); });
-    // sand: a fixed pool of puffs animated on the compositor, recycled oldest first
-    var cols = ['#ecd3a0', '#dcb877', '#c9a46a', '#f3e2bd'], pool = [], pi = 0, base = u * 0.2, anim = !!fx.animate;
+    // powder: a fixed pool of puffs animated on the compositor, recycled oldest first
+    var cols = ['#ffffff', '#eef8ff', '#d6ecfa', '#f7fbff'], pool = [], pi = 0, base = u * 0.2, anim = !!fx.animate;
     if (anim) for (var q2 = 0; q2 < 56; q2++) {
       var e = document.createElement('i'); e.className = 'lp';
       e.style.width = n(base) + 'px'; e.style.background = cols[q2 % cols.length];
@@ -1346,7 +1354,6 @@
       ], { duration: 1000 + Math.random() * 400, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'forwards' });
     }
     var clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-    // ground under the bike as drawn (the pit floor between lip and landing)
     var floor = function (x) { return x > lip && x < l0 ? y0 : g(x); };
     // speed along the track, px/s: builds up to the kicker, holds through the air, pulls away after the landing
     var Vb = (W + 1.5 * u) / 2.15, vLip = 1.2 * Vb;
@@ -1357,8 +1364,8 @@
     }
     function ride() {
       if (ride.on || out) return; ride.on = true;
-      var x = -0.7 * u, last = 0, clock = 0, acc = 0, wasAir = false, braap = false, dust = false, pre = false, tLand = -9;
-      var ang = null, zoom = 1, rate = 1, wheels = bike.getAnimations ? bike.getAnimations({ subtree: true }).filter(function (a) { return a.animationName === 'spin'; }) : [];
+      var x = -0.7 * u, last = 0, clock = 0, acc = 0, wasAir = false, shout = false, dust = false, pre = false, tLand = -9;
+      var ang = null, zoom = 1;
       bike.style.visibility = 'visible';
       requestAnimationFrame(function step(now) {
         if (out) return;
@@ -1367,52 +1374,48 @@
         var p0 = pose(x), ta = p0.air ? (x - A) / (B - A) : 0, ts = p0.air ? 1 - 0.55 * Math.pow(Math.sin(Math.PI * ta), 2) : 1;
         var dx = vel(x) * ts * dt; x += dx;
         var ps = pose(x), xr = x - WB / 2;
-        // a wheelie through the whoops, pivoting on the rear wheel
-        var wl = 0.2 * Math.pow(Math.sin(Math.PI * clamp01((x - 0.06 * W) / Math.max(1, k0 - 0.5 * u - 0.06 * W))), 2);
-        var ta2 = ps.a - wl, ty = ps.y - WB / 2 * Math.sin(wl);
-        ang = ang === null ? ta2 : ang + (ta2 - ang) * (1 - Math.exp(-dt * 26));
-        bike.style.transform = 'translate3d(' + n(x - CX) + 'px,' + n(ty - GY) + 'px,0) rotate(' + (ang * 180 / Math.PI).toFixed(2) + 'deg)';
-        // shadow on the ground, smaller and lighter the higher the bike flies
-        var hgt = Math.max(0, floor(x) - ps.y), sk = Math.max(0.35, 1 - hgt / (1.6 * bh));
+        // the angle is followed smoothly on the ground; in the air it is exact (the flip must close its full turn)
+        if (!ps.air && ang !== null && ang < -Math.PI) ang += 2 * Math.PI;
+        ang = ps.air || ang === null ? ps.a : ang + (ps.a - ang) * (1 - Math.exp(-dt * 26));
+        bike.style.transform = 'translate3d(' + n(x - CX) + 'px,' + n(ps.y - GY) + 'px,0) rotate(' + (ang * 180 / Math.PI).toFixed(2) + 'deg)';
+        // grab the board around the top of the flip
+        art.classList.toggle('grab', ps.air && ps.t > 0.28 && ps.t < 0.78);
+        // shadow on the ground, smaller and lighter the higher the rider flies
+        var hgt = Math.max(0, floor(x) - ps.y), sk = Math.max(0.35, 1 - hgt / (1.8 * bh));
         shadow.style.transform = 'translate3d(' + n(x - shW / 2) + 'px,' + n(floor(x) - shH / 2) + 'px,0) scale(' + sk.toFixed(3) + ')';
-        shadow.style.opacity = (0.9 * sk).toFixed(2);
-        // ruts behind the rear wheel
+        shadow.style.opacity = (0.8 * sk).toFixed(2);
+        // the line in the snow behind the board
         var rx = Math.max(0, Math.min(W, xr));
         ruts.style.transform = 'translate3d(' + n(rx - W) + 'px,0,0)'; rutsIn.style.transform = 'translate3d(' + n(W - rx) + 'px,0,0)';
-        // wheels spin with the speed (slower in the slow motion)
-        var r = Math.max(0.3, Math.min(2, vel(x) * ts / Vb));
-        if (Math.abs(r - rate) > 0.08) { rate = r; wheels.forEach(function (a) { a.playbackRate = r; }); }
         if (!ps.air) {
           acc += dx;
-          // roost from the rear wheel
-          while (acc > 0.05 * u) { acc -= 0.05 * u; puff(xr, g(xr) - 4, u * (0.1 + Math.random() * 0.16), -0.15 * u - Math.random() * 0.4 * u, -0.05 * u - Math.random() * 0.45 * u); }
+          // powder from the tail of the board
+          while (acc > 0.06 * u) { acc -= 0.06 * u; puff(xr, g(xr) - 4, u * (0.09 + Math.random() * 0.14), -0.12 * u - Math.random() * 0.35 * u, -0.05 * u - Math.random() * 0.4 * u); }
         }
-        // the suspension loads up on the kicker face
-        if (!pre && x > lip - 0.28 * u) { pre = true; art.classList.remove('land'); void art.offsetWidth; art.classList.add('land'); }
-        if (ps.air && !braap) {
-          braap = true;
-          var bb = document.createElement('b'); bb.className = 'loader__braap'; bb.textContent = 'BRAAAP!';
-          bb.style.left = n(lip) + 'px'; bb.style.top = n(lipY - 0.9 * bh) + 'px'; fx.appendChild(bb);
+        // the board loads up on the kicker face
+        if (!pre && x > lip - 0.28 * u) { pre = true; art.classList.remove('land'); void art.getBoundingClientRect(); art.classList.add('land'); }
+        if (ps.air && !shout) {
+          shout = true;
+          var bb = document.createElement('b'); bb.className = 'loader__braap'; bb.textContent = 'SEND IT!';
+          bb.style.left = n(lip) + 'px'; bb.style.top = n(lipY - 1.15 * bh) + 'px'; fx.appendChild(bb);
         }
         if (wasAir && !ps.air) {
-          // landing: suspension, a big burst of sand, the camera shakes
+          // landing: a big burst of powder, the camera shakes
           for (var k = 0; k < 18; k++) puff(x + (k % 2 ? 1 : -1) * Math.random() * WB * 0.6, g(x) - 6, u * (0.16 + Math.random() * 0.24), (k % 2 ? 1 : -1) * (0.1 + Math.random() * 0.55) * u, -0.1 * u - Math.random() * 0.45 * u);
-          art.classList.remove('land'); void art.offsetWidth; art.classList.add('land');
+          art.classList.remove('land'); void art.getBoundingClientRect(); art.classList.add('land');
           tLand = clock;
         }
         wasAir = ps.air;
-        // camera: pushes in on the bike in the air, eases back after; a damped shake on the landing
+        // camera: pushes in on the rider in the air, eases back after; a damped shake on the landing
         zoom += ((ps.air ? 1 + (H > W * 1.1 ? 0.1 : 0.075) * Math.sin(Math.PI * clamp01((x - A) / (B - A))) : 1) - zoom) * (1 - Math.exp(-dt * 7));
         var st = clock - tLand, amp = st < 0.6 ? (W < 700 ? 5 : 8) * Math.exp(-st / 0.11) : 0;
-        var ox = x, oy = ty - bh * 0.45;
+        var ox = x, oy = ps.y - bh * 0.45;
         cam.style.transform = 'translate3d(' + n(ox * (1 - zoom) + amp * Math.sin(st * 62)) + 'px,' + n(oy * (1 - zoom) + amp * 0.8 * Math.cos(st * 47)) + 'px,0) scale(' + zoom.toFixed(4) + ')';
         if (!dust && x > fin + 0.3 * u) { dust = true; l.classList.add('dust'); setTimeout(done, 480); }
         if (x < W + 1.2 * u) requestAnimationFrame(step); else if (!dust) { dust = true; l.classList.add('dust'); setTimeout(done, 480); }
       });
     }
-    // start once the bike layers are decoded (they are preloaded in <head>), or after 700 ms anyway
-    Promise.all($$('img', bike).map(function (im) { return im.decode ? im.decode().catch(function () {}) : null; })).then(ride);
-    setTimeout(ride, 700);
+    ride();
   }
   function cursor() {
     var cur = $('#cur'); if (!cur || !window.matchMedia('(hover:hover)').matches) { if (cur) cur.remove(); return; }
@@ -1463,6 +1466,49 @@
     }
   }
 
+  // snow over the whole page: a light canvas (fixed, no clicks), flakes in three depths that sway and react to the scroll speed
+  // (scroll fast = a gust) and to the pointer (a few sparkles fall off the cursor on desktop). Paused when the tab is hidden.
+  function snowfall() {
+    if (!TB.snowfall || reduce || (window.Shopify && window.Shopify.designMode)) return;
+    var cv = document.createElement('canvas'); cv.className = 'snowfall'; cv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cv);
+    var cx = cv.getContext('2d'); if (!cx) return;
+    var W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), flakes = [], sparks = [], wind = 0, sy = window.scrollY, run = true, last = 0, mx = -1, my = -1, hover = window.matchMedia('(hover:hover)').matches;
+    function size() {
+      W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.max(36, Math.min(110, Math.round(W / 15)));
+      while (flakes.length < count) { var z = Math.random(); flakes.push({ x: Math.random() * W, y: Math.random() * H, z: z, r: 1 + z * 3.2, v: 18 + z * 46, ph: Math.random() * 6.28, sw: 10 + Math.random() * 22 }); }
+      flakes.length = count;
+    }
+    size(); window.addEventListener('resize', size);
+    window.addEventListener('scroll', function () { var d = window.scrollY - sy; sy = window.scrollY; wind = Math.max(-260, Math.min(260, wind + d * 3)); }, { passive: true });
+    if (hover) window.addEventListener('pointermove', function (e) {
+      if (mx > 0 && Math.hypot(e.clientX - mx, e.clientY - my) > 18 && sparks.length < 40) sparks.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 30, vy: 10 + Math.random() * 26, life: 1, r: 1.5 + Math.random() * 2 });
+      mx = e.clientX; my = e.clientY;
+    }, { passive: true });
+    document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) { last = 0; requestAnimationFrame(tick); } });
+    function tick(now) {
+      if (!run) return;
+      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
+      wind *= Math.exp(-dt * 2.2);
+      cx.clearRect(0, 0, W, H);
+      cx.fillStyle = '#fff'; cx.shadowColor = 'rgba(120,170,215,.9)'; cx.shadowBlur = 3;
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.ph += dt * (0.6 + f.z); f.y += (f.v + Math.abs(wind) * 0.12 * f.z) * dt; f.x += (Math.sin(f.ph) * f.sw + wind * 0.5 * f.z) * dt;
+        if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; } if (f.x > W + 6) f.x = -6; else if (f.x < -6) f.x = W + 6;
+        cx.globalAlpha = 0.45 + f.z * 0.5; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.2832); cx.fill();
+      }
+      for (var j = sparks.length - 1; j >= 0; j--) {
+        var p = sparks[j]; p.life -= dt * 1.1; if (p.life <= 0) { sparks.splice(j, 1); continue; }
+        p.x += p.vx * dt; p.y += p.vy * dt; cx.globalAlpha = p.life; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.2832); cx.fill();
+      }
+      cx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
   // footer "Preferenze cookie": reopens Shopify's cookie banner. Shown only when the store has the banner on.
   function cookiePrefs() {
     var btns = $$('[data-cookie-prefs]'); if (!btns.length) return;
@@ -1483,7 +1529,7 @@
   }
 
   function boot() {
-    loader(); cursor(); magnetic(); pageWipe(); shopPill(); cookiePrefs();
+    loader(); cursor(); magnetic(); pageWipe(); shopPill(); cookiePrefs(); snowfall();
     whenStyled(function () {
       init(document);
       if (TB.cartDrawer && $('#CartDrawer') && window.location.hash === '#cart') openCart();

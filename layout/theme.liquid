@@ -4,14 +4,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="{{ settings.color_paper }}">
-    {%- comment -%} Shop closed (v2.6.0): no product, collection, cart or search pages; anyone landing there goes home. {%- endcomment -%}
-    {%- assign closed_tpl = false -%}
-    {%- case template.name -%}{%- when 'product', 'collection', 'list-collections', 'cart', 'search' -%}{%- assign closed_tpl = true -%}{%- endcase -%}
-    {%- if closed_tpl -%}
-      <meta name="robots" content="noindex,follow">
-      <meta http-equiv="refresh" content="0;url={{ routes.root_url }}">
-      <script>location.replace({{ routes.root_url | json }});</script>
-    {%- endif -%}
     <link rel="canonical" href="{{ canonical_url }}">
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
@@ -40,13 +32,6 @@
     {% render 'meta-tags' %}
     {% render 'structured-data' %}
     {{ 'anton.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
-    {%- if settings.loader and template.name == 'index' -%}
-      {{ 'tb-moto-corpo-s.webp' | asset_url | preload_tag: as: 'image' }}
-      {{ 'tb-moto-ruota-post-s.webp' | asset_url | preload_tag: as: 'image' }}
-      {{ 'tb-moto-ruota-ant-s.webp' | asset_url | preload_tag: as: 'image' }}
-      {{ 'tb-moto-forcellone-s.webp' | asset_url | preload_tag: as: 'image' }}
-      {{ 'tb-moto-forcella-s.webp' | asset_url | preload_tag: as: 'image' }}
-    {%- endif -%}
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {% render 'css-variables' %}
     <script>
@@ -58,6 +43,7 @@
           cartChange: {{ routes.cart_change_url | json }}
         },
         cartDrawer: {{ settings.cart_drawer | json }},
+        snowfall: {{ settings.snowfall | json }},
         strings: {
           add: {{ 'products.add' | t | json }},
           soldOut: {{ 'products.sold_out' | t | json }},
@@ -82,23 +68,17 @@
     <a class="skip-link" href="#main">{{ 'general.skip' | t }}</a>
     {%- if settings.loader and template.name == 'index' -%}
       {%- comment -%}
-        The Team Butti bike rides a motocross track (whoops, kicker, jump, landing, finish arch) drawn by theme.js,
-        kicks up sand and leaves its ruts; the sand cloud covers everything, then settles on the page.
-        Bike geometry (data-*) as in snippets/mx-bike-art.liquid.
+        The Team Butti snowboarder (snippets/snow-rider.liquid) rides a snow park track (kicker, jump with a flip, landing, finish arch)
+        drawn by theme.js, throws powder and the snow cloud covers everything, then settles on the page.
       {%- endcomment -%}
       <div class="loader" id="loader" aria-hidden="true">
-        <div class="loader__pano">{% render 'panorama' %}</div>
+        <div class="loader__flakes"></div>
+        <div class="loader__pano">
+          <svg class="pano" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path class="pano__far" d="M0 140L90 70L150 110L250 40L330 105L420 60L520 120L640 30L740 100L840 55L940 115L1050 45L1160 110L1260 65L1360 105L1440 80V220H0Z"/><path class="pano__mid" d="M0 180L120 120L210 160L330 100L440 165L580 110L700 170L840 120L980 172L1120 112L1250 168L1360 130L1440 160V220H0Z"/></svg>
+        </div>
         <svg class="loader__scene" data-lscene focusable="false"></svg>
         <div class="loader__in">{% render 'badge' %}</div>
-        <div class="loader__bike" data-lbike>
-          <div class="mx mx--art" data-wb="0.6647" data-cx="0.4983" data-ground="0.9932">
-            <img class="mx__wh mxa__w mxa__w--r" src="{{ 'tb-moto-ruota-post-s.webp' | asset_url }}" width="199" height="199" alt="">
-            <img class="mx__wh mxa__w mxa__w--f" src="{{ 'tb-moto-ruota-ant-s.webp' | asset_url }}" width="202" height="202" alt="">
-            <img class="mxa__l mx__body" src="{{ 'tb-moto-corpo-s.webp' | asset_url }}" width="600" height="531" alt="">
-            <img class="mxa__l mxa__arm" src="{{ 'tb-moto-forcellone-s.webp' | asset_url }}" width="600" height="531" alt="">
-            <img class="mxa__l mxa__fork" src="{{ 'tb-moto-forcella-s.webp' | asset_url }}" width="600" height="531" alt="">
-          </div>
-        </div>
+        <div class="loader__bike" data-lbike>{% render 'snow-rider' %}</div>
         <div class="loader__fx" data-lsand></div>
         <div class="loader__cloud"></div>
       </div>
@@ -111,15 +91,20 @@
     {% sections 'header-group' %}
 
     <main id="main" role="main" tabindex="-1">
-      {%- unless closed_tpl -%}{{ content_for_layout }}{%- endunless -%}
+      {{ content_for_layout }}
     </main>
 
     {% sections 'footer-group' %}
 
-    {%- if settings.cart_drawer and false -%}
+    {%- if settings.cart_drawer -%}
       <div class="ov" id="ov"></div>
       {% section 'cart-drawer' %}
       <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="{{ 'products.quick_view' | t }}" aria-hidden="true" inert></div>
+    {%- endif -%}
+    {%- if settings.shop_pill and settings.shop_pill_label != blank -%}
+      {%- case template.name -%}
+        {%- when 'index', 'page' -%}{% render 'shop-pill' %}
+      {%- endcase -%}
     {%- endif -%}
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     {%- if settings.page_transitions -%}<div class="wipe" id="wipe" aria-hidden="true"><span class="d">{{ settings.badge_text | default: 'Team|Butti' | replace: '|', ' ' | escape }}</span></div>{%- endif -%}

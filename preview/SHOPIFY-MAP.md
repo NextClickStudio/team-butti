@@ -11,6 +11,15 @@ Il disegno delle maglie è lo stesso file (`assets/tb-jersey.js`) usato dalla pr
 | Render Liquid locale + test in Chromium con finto backend Shopify (`tools/theme-test`) | **18/18 test superati**, 0 errori JS: stendino e cambia vibe, griglia, configuratore (variante giusta + proprietà Nome/Numero/Colori inviate a `/cart/add.js`), carrello laterale via Section Rendering API, rimozione via `/cart/change.js`, targa, ride, vista rapida, pagina prodotto |
 | Unica prova che manca | Anteprima su un negozio Shopify vero (serve accesso al negozio o un development store gratuito) |
 
+## Novità v2.7.0 (Drop Snow, tema Snowboard)
+- Shop di nuovo aperto, ma solo con il **Drop Snow** (12 dicembre): le 9 maglie hockey e cross, niente archivio, niente Drop Fuck/Hotmilf nei menu. "Completa il fit" mostra solo maglie del Drop Snow.
+- Loader: al posto della moto c'è lo snowboarder con la maglia Team Butti arancione che salta dalla rampa con un backflip e un grab, alza la neve e arriva sotto l'arco "Team Butti". Il cloud finale è bianco.
+- Neve che cade su tutto il sito (folata quando scorri veloce, scintille di neve dal cursore su desktop). Si spegne da Impostazioni tema → "Neve che cade sul sito".
+- Hero: sfondi ghiaccio / neve / fluo con le maglie del drop, montagne e pini al posto dello skyline, bordo di neve in fondo.
+- Video nuovi nel reel: lo snowboarder in halfpipe, le impennate, sotto la Jeep, la villa, il fit check. Il video grande della Cadillac non è stato toccato.
+- Foto: 26 scatti di Chianni (novembre) e delle impennate (dicembre) nella parete della crew, con le polaroid.
+- Menu: Drop Snow, Chi siamo, Contatti. Annuncio in alto e nastri aggiornati.
+
 ## Novità v2.4.8
 - Striscia Instagram su telefono: il cartello è più largo e il testo resta sempre dentro, anche su iPhone (Safari).
 
