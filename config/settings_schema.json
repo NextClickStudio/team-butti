@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Team Butti",
-    "theme_version": "2.7.0",
+    "theme_version": "2.8.0",
     "theme_author": "Team Butti",
     "theme_documentation_url": "https://www.instagram.com/team_butti/",
     "theme_support_url": "https://www.instagram.com/team_butti/"
@@ -173,6 +173,27 @@
         "id": "split_titles",
         "label": "Titoli animati lettera per lettera",
         "default": true
+      }
+    ]
+  },
+  {
+    "name": "Sblocco del drop",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Finché non arriva la data qui sotto le maglie si vedono con il countdown ma non si possono comprare (niente carrello, niente bottone). Allo scadere il negozio si apre da solo. Lascia vuoto per avere il negozio sempre aperto."
+      },
+      {
+        "type": "text",
+        "id": "lock_until",
+        "label": "Si apre il (data e ora)",
+        "info": "Formato: 2026-12-12T16:20:00+01:00"
+      },
+      {
+        "type": "text",
+        "id": "lock_label",
+        "label": "Testo della data",
+        "default": "il 12 dicembre alle 16:20"
       }
     ]
   },

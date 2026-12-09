@@ -1,0 +1,30 @@
+{%- comment -%}
+  Countdown to the unlock of the drop. Prints nothing once the time has passed (decided on the server, so nothing can be bought early).
+  Accepts: kind = 'big' (four boxes) or 'mini' (one tape, used on the cards).
+  theme.js (data-lock) fills the digits every second and reloads the page when the time is up.
+{%- endcomment -%}
+{%- liquid
+  assign lock_on = false
+  if settings.lock_until != blank
+    assign lock_end = settings.lock_until | date: '%s' | plus: 0
+    assign lock_now = 'now' | date: '%s' | plus: 0
+    if lock_now < lock_end
+      assign lock_on = true
+    endif
+  endif
+-%}
+{%- if lock_on -%}
+  {%- if kind == 'big' -%}
+    <div class="lockbig" data-lock="{{ lock_end }}" role="timer" aria-label="Si sblocca {{ settings.lock_label | escape }}">
+      <p class="lockbig__k label"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg> Si sblocca {{ settings.lock_label | escape }}</p>
+      <div class="lockbig__row">
+        <div class="lockbig__b"><b data-lu="d">00</b><span>giorni</span></div>
+        <div class="lockbig__b"><b data-lu="h">00</b><span>ore</span></div>
+        <div class="lockbig__b"><b data-lu="m">00</b><span>minuti</span></div>
+        <div class="lockbig__b lockbig__b--s"><b data-lu="s">00</b><span>secondi</span></div>
+      </div>
+    </div>
+  {%- else -%}
+    <span class="lockmini" data-lock="{{ lock_end }}" aria-hidden="true"><span class="lockmini__k"><svg viewBox="0 0 24 24" width="13" height="13"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg>Si sblocca</span><span class="lockmini__t"><i data-lu="d">00</i><em>g</em><i data-lu="h">00</i><em>h</em><i data-lu="m">00</i><em>m</em><i data-lu="s">00</i><em>s</em></span></span>
+  {%- endif -%}
+{%- endif -%}

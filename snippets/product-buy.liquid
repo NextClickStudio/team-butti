@@ -11,7 +11,25 @@
     endif
   endfor
 -%}
-{% render 'product-form', product: product %}
+{%- liquid
+  assign lock_on = false
+  if settings.lock_until != blank
+    assign lock_end = settings.lock_until | date: '%s' | plus: 0
+    assign lock_now = 'now' | date: '%s' | plus: 0
+    if lock_now < lock_end
+      assign lock_on = true
+    endif
+  endif
+-%}
+{%- if lock_on -%}
+  <div class="lockbox">
+    <b class="lockbox__t d">Non ancora in vendita</b>
+    {% render 'lock-count', kind: 'big' %}
+    <p class="lockbox__p">Il drop si apre {{ settings.lock_label | escape }}. Tieni d'occhio Instagram.</p>
+  </div>
+{%- else -%}
+  {% render 'product-form', product: product %}
+{%- endif -%}
 {%- if model_size != blank and settings.model_height != blank -%}
   <p class="pdp__fit">{{ 'products.model' | t: height: settings.model_height, size: model_size }}</p>
 {%- endif -%}

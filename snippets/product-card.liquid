@@ -53,6 +53,7 @@
       <div class="flip flip--photo"><div>{{ 'product-apparel-1' | placeholder_svg_tag: 'card__ph' }}</div></div>
     {%- endif -%}
     <span class="glare"></span>
+    {% render 'lock-count', kind: 'mini' %}
     {%- if product.available -%}
       <span class="card__quick">{{ 'products.card_cta' | t }}</span>
     {%- else -%}

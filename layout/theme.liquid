@@ -34,6 +34,16 @@
     {{ 'anton.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {% render 'css-variables' %}
+{%- liquid
+  assign lock_on = false
+  if settings.lock_until != blank
+    assign lock_end = settings.lock_until | date: '%s' | plus: 0
+    assign lock_now = 'now' | date: '%s' | plus: 0
+    if lock_now < lock_end
+      assign lock_on = true
+    endif
+  endif
+-%}
     <script>
       window.TB = {
         routes: {
@@ -43,6 +53,7 @@
           cartChange: {{ routes.cart_change_url | json }}
         },
         cartDrawer: {{ settings.cart_drawer | json }},
+        lock: {{ lock_on | json }},
         snowfall: {{ settings.snowfall | json }},
         strings: {
           add: {{ 'products.add' | t | json }},
@@ -64,7 +75,7 @@
     {% render 'gtm' %}
   </head>
 
-  <body class="template-{{ template.name }}{% if settings.grain %} has-grain{% endif %}">
+  <body class="template-{{ template.name }}{% if lock_on %} is-locked{% endif %}{% if settings.grain %} has-grain{% endif %}">
     <a class="skip-link" href="#main">{{ 'general.skip' | t }}</a>
     {%- if settings.loader and template.name == 'index' -%}
       {%- comment -%}
@@ -96,7 +107,7 @@
 
     {% sections 'footer-group' %}
 
-    {%- if settings.cart_drawer -%}
+    {%- if settings.cart_drawer and lock_on == false -%}
       <div class="ov" id="ov"></div>
       {% section 'cart-drawer' %}
       <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="{{ 'products.quick_view' | t }}" aria-hidden="true" inert></div>

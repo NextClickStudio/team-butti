@@ -264,6 +264,27 @@
     none: 'none'
   };
 
+  // drop countdown: every [data-lock] shows days / hours / minutes / seconds to the unlock; at zero the page reloads and the shop is open.
+  (function () {
+    var boxes = $$('[data-lock]');
+    if (!boxes.length) return;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    var offset = 0;
+    function tick() {
+      var left = Math.max(0, Math.floor(+boxes[0].dataset.lock - (Date.now() / 1000 + offset)));
+      var v = { d: Math.floor(left / 86400), h: Math.floor(left % 86400 / 3600), m: Math.floor(left % 3600 / 60), s: left % 60 };
+      boxes.forEach(function (b) {
+        $$('[data-lu]', b).forEach(function (u) {
+          var t = pad(v[u.dataset.lu]);
+          if (u.textContent !== t) { u.textContent = t; if (u.dataset.lu === 's' && b.classList.contains('lockbig')) { u.classList.remove('flip'); void u.offsetWidth; u.classList.add('flip'); } }
+        });
+      });
+      if (left <= 0) { setTimeout(function () { location.replace(location.pathname + '?open=' + Date.now()); }, 1200); return; }
+      setTimeout(tick, 1000 - Date.now() % 1000);
+    }
+    tick();
+  })();
+
   var inits = {
     hero: function (hero) {
       var vibes = $$('[data-vibe]', hero).map(function (v) { return { n: v.dataset.name, bg: v.dataset.bg, fg: v.dataset.fg, p: VIBE_PATTERNS[v.dataset.pattern] || 'none', j: v.dataset.j.split('|'), ph: (v.dataset.ph || '').split('|') }; });

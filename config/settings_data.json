@@ -4,7 +4,9 @@
     "Default": {
       "social_instagram": "https://www.instagram.com/team_butti/",
       "drop_a_collection": "drop-snow",
-      "gtm_id": "GTM-KCQMJ3CH"
+      "gtm_id": "GTM-KCQMJ3CH",
+      "lock_until": "2026-12-12T16:20:00+01:00",
+      "lock_label": "il 12 dicembre alle 16:20"
     }
   }
 }

@@ -14,6 +14,7 @@ const locale = JSON.parse(rd('locales/it.default.json'));
 const settings = {};
 JSON.parse(rd('config/settings_schema.json')).forEach(g => (g.settings || []).forEach(s => { if ('default' in s) settings[s.id] = s.default; }));
 settings.social_instagram = 'https://www.instagram.com/team_butti/';
+if (process.env.LOCK) Object.assign(settings, { lock_until: process.env.LOCK, lock_label: 'il 12 dicembre alle 16:20' });
 // drop names with a sticker (config/settings_data.json presets on the store)
 Object.assign(settings, { drop_a_collection: { handle: 'drop-snow', url: '/collections/drop-snow', title: 'Drop Snow' } });
 // Legal texts (legal/*.md) as the store's policies and the cookie policy page; [PLACEHOLDERS] stay visible, highlighted
