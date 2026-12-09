@@ -1532,17 +1532,17 @@ a:hover .dt__s,.sec__title:hover .dt__s{animation-duration:.6s}
 /* ===== v2.8.1: "vedo non vedo" while the drop is locked: dark blurred silhouettes with a glitch flicker; no hover, no flip, names and prices redacted ===== */
 .is-locked .card{pointer-events:none}
 .is-locked .card:hover .flip,.is-locked .card:focus-visible .flip,.is-locked .card:hover .glare{transform:none;opacity:0}
-.is-locked .card__m>.flip,.is-locked .card__m>.hang{filter:brightness(.16) contrast(1.25) blur(5px) saturate(.4);animation:lockpeek 5s steps(1,end) infinite;animation-delay:calc(var(--k,0) * -.7s)}
+.is-locked .card__m>.flip,.is-locked .card__m>.hang{filter:brightness(.26) contrast(1.2) blur(4px) saturate(.5);animation:lockpeek 5s steps(1,end) infinite;animation-delay:calc(var(--k,0) * -.7s)}
 .is-locked .card:nth-child(9n+1){--k:1}.is-locked .card:nth-child(9n+2){--k:4}.is-locked .card:nth-child(9n+3){--k:2}.is-locked .card:nth-child(9n+4){--k:7}.is-locked .card:nth-child(9n+5){--k:5}.is-locked .card:nth-child(9n+6){--k:3}.is-locked .card:nth-child(9n+7){--k:8}.is-locked .card:nth-child(9n+8){--k:6}.is-locked .card:nth-child(9n+9){--k:9}
 .is-locked .card__i b,.is-locked .card__i .price,.is-locked .card__i span{color:transparent!important;background:var(--ink,#111);user-select:none;display:inline-block;line-height:1;filter:blur(1.5px)}
 .is-locked .card__i .price{width:4.5em}
 @keyframes lockpeek{
-  0%,58%{filter:brightness(.16) contrast(1.25) blur(5px) saturate(.4);transform:none}
-  59%{filter:brightness(.38) contrast(1.3) blur(4px) saturate(.4) hue-rotate(90deg);transform:translateX(7px) skewX(-6deg)}
-  60%{filter:brightness(.16) contrast(1.25) blur(6px) saturate(.4);transform:translateX(-6px)}
-  61%{filter:brightness(.5) contrast(1.4) blur(3px) saturate(.5) hue-rotate(-70deg);transform:translateX(4px) skewX(5deg)}
-  62%{filter:brightness(.16) contrast(1.25) blur(5px) saturate(.4);transform:none}
-  74%{filter:brightness(.32) contrast(1.3) blur(4px) saturate(.4);transform:translateX(-3px)}
-  75%,100%{filter:brightness(.16) contrast(1.25) blur(5px) saturate(.4);transform:none}
+  0%,58%{filter:brightness(.26) contrast(1.2) blur(4px) saturate(.5);transform:none}
+  59%{filter:brightness(.62) contrast(1.2) blur(3px) saturate(.8) hue-rotate(60deg);transform:translateX(7px) skewX(-6deg)}
+  60%{filter:brightness(.26) contrast(1.2) blur(4px) saturate(.5);transform:translateX(-6px)}
+  61%{filter:brightness(.72) contrast(1.2) blur(2.5px) saturate(.9) hue-rotate(-50deg);transform:translateX(4px) skewX(5deg)}
+  62%{filter:brightness(.26) contrast(1.2) blur(4px) saturate(.5);transform:none}
+  74%{filter:brightness(.46) contrast(1.2) blur(3.5px) saturate(.65);transform:translateX(-3px)}
+  75%,100%{filter:brightness(.26) contrast(1.2) blur(4px) saturate(.5);transform:none}
 }
 @media(prefers-reduced-motion:reduce){.is-locked .card__m>.flip,.is-locked .card__m>.hang{animation:none}}
