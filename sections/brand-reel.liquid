@@ -47,12 +47,12 @@
             {%- endif -%}
             {%- if bubbles.size > 0 -%}
               <div class="reel__fx">
-                {%- for t in bubbles limit: 3 -%}
+                {%- for t in bubbles limit: 8 -%}
                   {%- assign tt = t | strip -%}
                   {%- if tt contains '"' or tt contains '«' -%}
-                    <span class="bub bub--say bub--{{ forloop.index }}" data-bub>{{ tt | remove: '"' | remove: '«' | remove: '»' | strip | escape }}</span>
+                    <span class="bub bub--say bub--{{ forloop.index0 | modulo: 3 | plus: 1 }}" data-bub>{{ tt | remove: '"' | remove: '«' | remove: '»' | strip | escape }}</span>
                   {%- elsif tt != blank -%}
-                    <span class="bub bub--{{ forloop.index }}" data-bub>{{ tt | escape }}</span>
+                    <span class="bub bub--{{ forloop.index0 | modulo: 3 | plus: 1 }}" data-bub>{{ tt | escape }}</span>
                   {%- endif -%}
                 {%- endfor -%}
               </div>
@@ -141,7 +141,7 @@
         { "type": "text", "id": "title", "label": "Titolo", "default": "Sterrato" },
         { "type": "text", "id": "place", "label": "Luogo (in sovrimpressione)", "default": "Chianni" },
         { "type": "text", "id": "date", "label": "Data (in sovrimpressione)", "default": "2026" },
-        { "type": "text", "id": "bubbles", "label": "Fumetti", "info": "Fino a 3, separati da | . Escono uno dopo l'altro mentre gira la clip. Tra virgolette = frase detta da qualcuno.", "default": "Partita da Chianni.|Destinazione Milano." }
+        { "type": "text", "id": "bubbles", "label": "Fumetti", "info": "Fino a 8, separati da | . Ne vedi al massimo due alla volta: escono e spariscono a rotazione mentre gira la clip. Tra virgolette = frase detta da qualcuno.", "default": "Partita da Chianni.|Destinazione Milano." }
       ]
     },
     {

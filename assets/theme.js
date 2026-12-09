@@ -661,15 +661,20 @@
         clearTimeout(timer);
         if (auto && clips.length > 1 && visible) timer = setTimeout(function () { show(cur + 1); }, auto);
       }
-      // comic bubbles: they pop one after the other while the clip runs, and stay until the next clip
+      // comic bubbles: they keep changing. At most two on screen, each one pops in, stays a couple of seconds and goes away, the next one follows.
       function bubbles() {
-        bubT.forEach(clearTimeout); bubT = [];
+        bubT.forEach(function (t) { clearTimeout(t); clearInterval(t); }); bubT = [];
         $$('[data-bub]', root).forEach(function (b) { b.classList.remove('on'); });
         if (!visible) return;
-        var bs = $$('[data-bub]', clips[cur]), span = Math.max(1500, (auto || 9000) - 1800);
-        bs.forEach(function (b, k) {
-          bubT.push(setTimeout(function () { b.classList.add('on'); }, 600 + k * Math.min(2600, span / bs.length)));
-        });
+        var bs = $$('[data-bub]', clips[cur]), n = bs.length, i = 0, q = [];
+        if (!n) return;
+        function step() {
+          var b = bs[i++ % n];
+          if (n === 1) { b.classList.toggle('on'); return; }
+          b.classList.add('on'); q.push(b);
+          if (q.length > 2) q.shift().classList.remove('on');
+        }
+        bubT.push(setTimeout(function () { step(); bubT.push(setInterval(step, 1900)); }, 500));
       }
       // stickers take turns: one at a time it slaps onto a free spot of the frame, stays a few seconds and peels off.
       // Never over the clip's bubbles (shown or still to come), the HUD, the sound and shop buttons, the chips or the scroll hint.
@@ -686,7 +691,7 @@
         if (!stks.length || reduce || !visible) return;
         stkT = setTimeout(function place() {
           var fr = frame.getBoundingClientRect(), k = fr.width / frame.offsetWidth, pad = 14;
-          var busy = $$('[data-bub]', clips[cur]).map(stkBox);
+          var busy = $$('[data-bub]', clips[cur]).filter(function (x) { return x.classList.contains('on'); }).map(stkBox);
           $$('.reel__rec, .reel__tc, .reel__bat, .reel__meta, .reel__kicker, .reel__sound, .reel__cta, .reel__chips, .reel__more', root).forEach(function (el) {
             var b = el.getBoundingClientRect(); if (!b.width || getComputedStyle(el).opacity === '0') return;
             busy.push({ l: (b.left - fr.left) / k, t: (b.top - fr.top) / k, r: (b.right - fr.left) / k, b: (b.bottom - fr.top) / k });

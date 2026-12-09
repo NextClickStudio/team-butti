@@ -51,7 +51,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
     { let seen = false; const H = await p.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 900; y < H && !seen; y += 150) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(260); seen = await p.$eval('[data-shop-pill]', a => a.classList.contains('on') && a.getAttribute('href') === '/collections/all'); }
       ok(seen, `[${name}] bottone Shop flottante: compare scorrendo`); }
-    ok(!!(await p.$('[data-tb=vscroll]')) && (await p.$$('.reel [data-bub]')).length === 3 && !(await p.$('.vbig')), `[${name}] video grande: stile camcorder con 3 fumetti, nessun box a film; Cadillac di nuovo in home`);
+    ok(!!(await p.$('[data-tb=vscroll]')) && (await p.$$('.reel [data-bub]')).length === 8 && !(await p.$('.vbig')), `[${name}] video grande: stile camcorder con 8 fumetti a rotazione, nessun box a film; Cadillac di nuovo in home`);
     await p.waitForTimeout(1200);
     await p.$eval('#shopify-section-manifesto', el => scrollTo({ top: el.offsetTop, behavior: 'instant' })); await p.waitForTimeout(700);
     ok(!(await p.$eval('[data-shop-pill]', a => a.classList.contains('on'))), `[${name}] bottone Shop flottante: non copre gli sticker del manifesto`);
