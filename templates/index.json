@@ -718,7 +718,8 @@
         "title_1": "Drop",
         "title_2": "Snow",
         "place": "Chianni · Dicembre 2026",
-        "length": 240
+        "length": 240,
+        "video": "shopify://files/videos/tb-snow-grande.mp4"
       },
       "blocks": {
         "k1": {
@@ -744,18 +745,40 @@
         "k3": {
           "type": "sticker",
           "settings": {
-            "text": "Send it",
+            "text": "Merde",
             "size": 160,
-            "x": 78,
-            "y": 52,
+            "x": 80,
+            "y": 58,
             "rotate": -5
+          }
+        },
+        "k4": {
+          "type": "sticker",
+          "settings": {
+            "text": "Moto + neve",
+            "size": 200,
+            "x": 8,
+            "y": 62,
+            "rotate": 5
+          }
+        },
+        "k5": {
+          "type": "sticker",
+          "settings": {
+            "text": "00 · 62",
+            "size": 130,
+            "x": 44,
+            "y": 70,
+            "rotate": -4
           }
         }
       },
       "block_order": [
         "k1",
         "k2",
-        "k3"
+        "k3",
+        "k4",
+        "k5"
       ]
     }
   },
