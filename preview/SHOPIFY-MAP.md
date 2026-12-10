@@ -338,9 +338,10 @@ Il disegno delle maglie è lo stesso file (`assets/tb-jersey.js`) usato dalla pr
 - Mobile: cabine "Sali con noi" più compatte (cartelli, quota e pulsante non si sovrappongono), sticker del video più piccoli e mai sopra i fumetti in arrivo, sole della Cadillac sotto al testo.
 - Velocità: le 6 clip di "Sali con noi" e la prima clip del video partono a scaricarsi solo quando la sezione sta per arrivare (prima venivano richieste tutte all'apertura). Collegamento anticipato al server delle immagini. Nessuna modifica visiva.
 
-## Novità v2.8.1 (drop sbloccato)
+## Novità v2.8.1 (sblocco automatico)
 - Versione da pubblicare il 12 dicembre alle 16:20: stesso tema 2.8, ma senza blocco ("Sblocco del drop" vuoto): maglie acquistabili, carrello attivo. Per rimettere il countdown basta ricompilare "Sblocco del drop" con una data futura.
 
 ## Novità v2.8.2
 - Video "Sotto la jeep" (funivia) sostituito con la nuova versione senza logo CapCut (720×1280, 3,6 MB).
 - Fix iPhone con "Riduci movimento" attivo (layout senza animazioni della funivia): le montagne coprivano le cabine; ora le cabine stanno sopra e i cartelli si leggono.
+- Il tema 2.8.x si sblocca da solo il 12 dicembre alle 16:20 ("Sblocco del drop"): si può pubblicare subito, mostra il countdown e le maglie oscurate fino all'ora del lancio. Per sbloccarlo prima basta svuotare quel campo.
