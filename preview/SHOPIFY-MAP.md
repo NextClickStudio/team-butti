@@ -337,3 +337,6 @@ Il disegno delle maglie è lo stesso file (`assets/tb-jersey.js`) usato dalla pr
 - Fino al 12 dicembre alle 16:20 (Impostazioni tema → "Sblocco del drop") le maglie sono visibili solo come sagome sfocate e scure con glitch, nomi e prezzi coperti, nessun hover né flip, schede non apribili, carrello chiuso. Su ogni maglia c'è lo sticker countdown. Allo scadere il sito si sblocca da solo.
 - Mobile: cabine "Sali con noi" più compatte (cartelli, quota e pulsante non si sovrappongono), sticker del video più piccoli e mai sopra i fumetti in arrivo, sole della Cadillac sotto al testo.
 - Velocità: le 6 clip di "Sali con noi" e la prima clip del video partono a scaricarsi solo quando la sezione sta per arrivare (prima venivano richieste tutte all'apertura). Collegamento anticipato al server delle immagini. Nessuna modifica visiva.
+
+## Novità v2.8.1 (drop sbloccato)
+- Versione da pubblicare il 12 dicembre alle 16:20: stesso tema 2.8, ma senza blocco ("Sblocco del drop" vuoto): maglie acquistabili, carrello attivo. Per rimettere il countdown basta ricompilare "Sblocco del drop" con una data futura.
