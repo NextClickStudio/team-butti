@@ -1561,3 +1561,10 @@ a:hover .dt__s,.sec__title:hover .dt__s{animation-duration:.6s}
   .journey__sun{left:62%;top:47%;width:22vw}
   .jsign__board{min-width:96px}
 }
+
+/* ===== v2.8.3: layout "senza animazioni" della funivia (iPhone con Riduci movimento): cabine sopra le montagne, nessun taglio ===== */
+.lift:not(.lift--pin) .lift__s{padding-bottom:clamp(150px,34vw,260px)}
+.lift:not(.lift--pin) .lift__track{position:relative;z-index:4}
+.lift:not(.lift--pin) .lift__peaks{height:clamp(150px,34vw,260px);z-index:1}
+.lift:not(.lift--pin) .lift__ly{left:-20%}
+.lift:not(.lift--pin) .lift__tag{margin-bottom:6px}

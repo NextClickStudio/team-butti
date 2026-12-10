@@ -340,3 +340,7 @@ Il disegno delle maglie è lo stesso file (`assets/tb-jersey.js`) usato dalla pr
 
 ## Novità v2.8.1 (drop sbloccato)
 - Versione da pubblicare il 12 dicembre alle 16:20: stesso tema 2.8, ma senza blocco ("Sblocco del drop" vuoto): maglie acquistabili, carrello attivo. Per rimettere il countdown basta ricompilare "Sblocco del drop" con una data futura.
+
+## Novità v2.8.2
+- Video "Sotto la jeep" (funivia) sostituito con la nuova versione senza logo CapCut (720×1280, 3,6 MB).
+- Fix iPhone con "Riduci movimento" attivo (layout senza animazioni della funivia): le montagne coprivano le cabine; ora le cabine stanno sopra e i cartelli si leggono.
