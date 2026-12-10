@@ -563,6 +563,8 @@
       var alt = $('[data-lift-alt]', root), bar = $('[data-lift-bar]', root);
       if (!track || !cards.length) return;
       var vids = cards.map(function (c) { return $('video', c); });
+      // the clips only start downloading when the section is about to come into view (they were all fetched on page load)
+      new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { vids.forEach(function (v) { if (v) v.preload = 'metadata'; }); io.disconnect(); } }, { rootMargin: '900px 0px' }).observe(root);
       // tap a clip to play / pause it (also the only way to play in the reduced-motion layout)
       cards.forEach(function (c, i) {
         c.addEventListener('click', function () { var v = vids[i]; if (!v) return; if (v.paused) { v.play().catch(function () {}); v._manual = 1; } else { v.pause(); v._manual = 0; } });
@@ -657,6 +659,9 @@
 
     reel: function (root) {
       var frame = $('[data-reel-frame]', root), clips = $$('[data-clip]', root), chips = $$('[data-chip]', root);
+      // start fetching the first clip a little before the section is on screen
+      var firstV = clips[0] && $('video', clips[0]);
+      if (firstV) new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { if (firstV.preload === 'none') firstV.preload = 'auto'; io.disconnect(); } }, { rootMargin: '1200px 0px' }).observe(root);
       var tc = $('[data-tc]', root), placeOut = $('[data-place-out]', root), dateOut = $('[data-date-out]', root), sound = $('[data-sound]', root);
       var auto = (+root.dataset.auto || 0) * 1000, cur = 0, muted = true, visible = false, timer = 0, t0 = performance.now(), lastTc = '', bubT = [];
       root.style.setProperty('--auto', (auto / 1000) + 's');

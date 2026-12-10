@@ -30,7 +30,7 @@
           <i class="lift__pulley"></i><i class="lift__rope"></i><i class="lift__bar"></i>
           <div class="lift__card">
             {%- if c.settings.video != blank -%}
-              {{ c.settings.video | video_tag: autoplay: false, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '540x', class: 'lift__v' }}
+              {{ c.settings.video | video_tag: autoplay: false, loop: true, muted: true, controls: false, playsinline: true, preload: 'none', image_size: '540x', class: 'lift__v' }}
             {%- else -%}
               <div class="lift__empty">Carica un video verticale</div>
             {%- endif -%}
