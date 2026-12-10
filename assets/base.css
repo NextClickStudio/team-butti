@@ -1546,3 +1546,18 @@ a:hover .dt__s,.sec__title:hover .dt__s{animation-duration:.6s}
   75%,100%{filter:brightness(.26) contrast(1.2) blur(4px) saturate(.5);transform:none}
 }
 @media(prefers-reduced-motion:reduce){.is-locked .card__m>.flip,.is-locked .card__m>.hang{animation:none}}
+
+/* ===== v2.8.2: mobile polish: nothing overlaps (ski lift signs and HUD, sticker sizes, Cadillac sun) ===== */
+@media(max-width:700px){
+  .lift__track{--cw:clamp(126px,41vw,190px)}
+  .lift__line{display:none}
+  .lift--pin .lift__hud{justify-content:space-between;gap:10px}
+  .lift__tag{width:92%;padding:6px 8px 5px}
+  .lift__tag b{font-size:17px}
+  .lift__tag span{font-size:9px;letter-spacing:.06em}
+  .lift__bub{font-size:14px;left:8px;right:8px;bottom:10px}
+  .lift__sun{display:none}
+  .reel__stk{width:min(var(--w,170px),19vw)}
+  .journey__sun{left:62%;top:47%;width:22vw}
+  .jsign__board{min-width:96px}
+}

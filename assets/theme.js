@@ -574,8 +574,8 @@
         W = window.innerWidth; H = stage.clientHeight;
         if (!cable) return;
         cable.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-        var y0 = H * 0.33; line.setAttribute('x1', -20); line.setAttribute('y1', y0 + S * -20); line.setAttribute('x2', W + 20); line.setAttribute('y2', y0 + S * (W + 20));
-        track.style.top = (H * 0.33) + 'px';
+        var ty = W < 700 ? 0.27 : 0.33, y0 = H * ty; line.setAttribute('x1', -20); line.setAttribute('y1', y0 + S * -20); line.setAttribute('x2', W + 20); line.setAttribute('y2', y0 + S * (W + 20));
+        track.style.top = (H * ty) + 'px';
       }
       function setActive(i) {
         if (i === active) return; active = i;
@@ -712,7 +712,7 @@
         if (!stks.length || reduce || !visible) return;
         stkT = setTimeout(function place() {
           var fr = frame.getBoundingClientRect(), k = fr.width / frame.offsetWidth, pad = 14;
-          var busy = $$('[data-bub]', clips[cur]).filter(function (x) { return x.classList.contains('on'); }).map(stkBox);
+          var busy = $$('[data-bub]', clips[cur]).map(stkBox); // all of the clip's bubbles, the ones still to come too
           $$('.reel__rec, .reel__tc, .reel__bat, .reel__meta, .reel__kicker, .reel__sound, .reel__cta, .reel__chips, .reel__more', root).forEach(function (el) {
             var b = el.getBoundingClientRect(); if (!b.width || getComputedStyle(el).opacity === '0') return;
             busy.push({ l: (b.left - fr.left) / k, t: (b.top - fr.top) / k, r: (b.right - fr.left) / k, b: (b.bottom - fr.top) / k });
