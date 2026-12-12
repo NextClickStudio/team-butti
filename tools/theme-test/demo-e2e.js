@@ -1,0 +1,178 @@
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://localhost:8790';
+const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
+(async () => {
+  const b = await chromium.launch();
+  for (const [name, vp] of [['desk', { width: 1440, height: 900 }], ['mob', { width: 390, height: 844 }]]) {
+    const ctx = await b.newContext({ viewport: vp, hasTouch: name === 'mob' });
+    const p = await ctx.newPage();
+    const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+    const shot = n => p.screenshot({ path: `${__dirname}/out/demo-${name}-${n}.png` });
+    await p.goto(BASE + '/'); await p.waitForTimeout(1100);
+    const bk1 = await p.$eval('#loader [data-lbike]', b => b.style.transform).catch(() => ''); await p.waitForTimeout(250);
+    const bk2 = await p.$eval('#loader [data-lbike]', b => b.style.transform).catch(() => '');
+    ok(!!(await p.$('#loader [data-lscene] path')) && /translate3d/.test(bk1) && bk1 !== bk2 && !!(await p.$('#loader .rider')) && (await p.$$('#loader [data-lsand] i')).length > 5, `[${name}] loader: lo snowboarder corre sulla pista disegnata e alza la neve`);
+    await p.waitForTimeout(3000); await shot('home');
+    ok(!(await p.$('#loader')), `[${name}] loader: finito, la pagina si vede`);
+    await p.goto(BASE + '/collections/all'); await p.goto(BASE + '/'); await p.waitForTimeout(1500);
+    ok(!(await p.$('#loader')), `[${name}] loader: tornando alla home nella stessa visita non riparte`);
+    ok(await p.$$eval('.stk--img img', i => i.length === 6 && i.every(x => /tb-sticker-/.test(x.src))) && (await p.$$('.reel [data-reel-stk] img')).length === 7 && !(await p.$('.lift [data-lift-stk]')), `[${name}] sticker veri: 4 nel manifesto, 2 nel muro della crew, 7 sul video grande, nessuno sulla seggiovia`);
+    ok(!(await p.$('#countdown')) && !(await p.$('[data-hero-count]')), `[${name}] niente countdown in fondo né bottone countdown nella hero`);
+    ok(/Shop il drop/.test(await p.textContent('.hero__top')), `[${name}] hero: bottone Shop il drop`);
+    ok(/Drop/.test(await p.textContent('#shopify-section-drop .sec__title')) && /Snow/.test(await p.textContent('#shopify-section-drop .sec__title')), `[${name}] griglia: Drop Snow`);
+    ok(!(await p.$('#shopify-section-drop .arch-btn')) && !(await p.$('[data-tb=bin]')), `[${name}] griglia: niente archivio né cestino`);
+    ok(await p.$eval('[data-tb=hero] .hshop', a => a.getAttribute('href') === '/collections/drop-snow'), `[${name}] hero: bottone Shop il drop verso il Drop Snow`);
+    ok((await p.$$eval('.nav a', x => x.map(a => a.textContent.trim()).join(','))).includes('Drop Snow') && !/Fuck|Hotmilf/.test(await p.$eval('.nav', n => n.textContent)), `[${name}] menu: Drop Snow, senza Drop Fuck e Hotmilf`);
+    ok(await p.$eval('[data-tb=insta] a[data-ig-rig]', a => a.href === 'https://www.instagram.com/team_butti/' && a.target === '_blank' && !!a.querySelector('.cad') && /@team_butti/.test(a.textContent)), `[${name}] Instagram: la mini Cadillac traina il bottone verso @team_butti`);
+    ok(JSON.stringify(await p.$$eval('[data-vibe]', v => v.map(x => x.dataset.name))) === '["Ghiaccio","Neve","Fluo"]', `[${name}] hero: i vibe Ghiaccio, Neve, Fluo`);
+    ok(!/Veneto/.test(await p.content()), `[${name}] niente Veneto da nessuna parte`);
+    ok((await p.textContent('#shopify-section-drop .card .price')).includes('89,00'), `[${name}] prezzi: quelli del foglio + 10 € (Merde X 89 €)`);
+    ok(await p.$$eval('#shopify-section-drop .card', c => c.filter(x => getComputedStyle(x).display !== 'none').length) >= 8, `[${name}] griglia: almeno 8 pezzi`);
+    ok(await p.$$eval('#shopify-section-drop .card[data-quick]', x => x.filter(c => getComputedStyle(c).display !== 'none').length) >= 9, `[${name}] home: almeno le 9 maglie del Drop Snow nella griglia`);
+    ok(await p.$$eval('[data-float].has-photo .hero__photo', x => x.filter(i => /tb-maglia-[a-z0-9-]+\.png/.test(i.src) && i.complete && i.naturalWidth > 0).length) >= 2, `[${name}] hero: maglie vere del Drop Off-Road (PNG) al posto dei disegni`);
+    const ph1 = await p.$eval('[data-float] .hero__photo', i => i.src);
+    await p.click('[data-vibe-btn]'); await p.waitForTimeout(500);
+    ok((await p.$eval('[data-float] .hero__photo', i => i.src)) !== ph1, `[${name}] hero: cambiando vibe cambiano anche le maglie`);
+    ok(await p.$$eval('#shopify-section-drop .card img', x => x.length) >= 8, `[${name}] griglia: foto vere dei prodotti`);
+    ok(!/nextclick/i.test(await p.content()), `[${name}] nessun riferimento a NextClick nella pagina`);
+    ok((await p.$$('[data-tb=lift] [data-lift-c] video')).length === 5 && (await p.$$('[data-tb=reel] [data-clip]')).length === 1 && !!(await p.$('[data-tb=story] video')), `[${name}] home: 5 video verticali sulla seggiovia, il video grande orizzontale nel reel con fumetti`);
+    ok(await p.$$eval('[data-tb=lift] source', s => s.length === 5 && s.every(x => /tb-snow-(snow|impennate|sottomacchina-2|villa|fitleo)\.mp4/.test(x.src))), `[${name}] seggiovia: i 5 video giusti`);
+    ok(await p.evaluate(() => { const ids = [...document.querySelectorAll('main > .shopify-section, main section[id]')].map(e => e.id.replace('shopify-section-', '')); const o = k => ids.findIndex(i => i === k || i.includes(k)); return ids.findIndex(i => i.includes('reel')) >= 0 && ids.findIndex(i => i.includes('reel')) < o('drop') && o('drop') < o('skilift') && o('skilift') < o('manifesto') && o('manifesto') < ids.findIndex(i => i.includes('cadillac')) && ids.findIndex(i => i.includes('cadillac')) < o('crew'); }), `[${name}] ordine: video grande, drop, seggiovia, manifesto, Cadillac, crew`);
+    ok(!(await p.content()).includes('SoCal') && (await p.textContent('#shopify-section-manifesto')).replace(/\s+/g, ' ').includes('Non siamo nati a Los Angeles'), `[${name}] manifesto "Non siamo nati a Los Angeles"`);
+    ok(await p.$eval('[data-tb=lift] .lift__cta', a => a.getAttribute('href') === '/collections/drop-snow'), `[${name}] seggiovia: bottone shop`);
+    ok(!(await p.$('[data-tb=trust]')), `[${name}] niente fascia gialla sotto il drop`);
+    { const r = await p.context().newPage(); await r.goto(BASE + '/policies/refund-policy'); await r.waitForTimeout(500);
+      ok(await r.$eval('.page-rte', e => /Modulo di recesso/.test(e.textContent) && e.querySelectorAll('mark').length > 0), `[${name}] policy recesso: testo e modulo di recesso, dati da compilare evidenziati`); await r.close(); }
+    ok(await p.$$eval('.ftr__pol a', x => ['/policies/terms-of-service', '/policies/refund-policy', '/policies/shipping-policy', '/policies/privacy-policy', '/policies/contact-information', '/pages/cookie-policy'].every(h => x.some(a => a.getAttribute('href') === h))), `[${name}] footer: link a condizioni, recesso, spedizioni, privacy, info legali e cookie policy`);
+    ok(await p.$$eval('.nl-note', x => x.length > 0 && x.every(n => n.querySelector('a[href="/policies/privacy-policy"]'))), `[${name}] newsletter: avviso privacy con link all'informativa`);
+    ok(await p.$$eval('.nl button', x => x.every(b => getComputedStyle(b).backgroundColor !== getComputedStyle(b.querySelector('span')).color)), `[${name}] newsletter: testo del pulsante leggibile`);
+    ok(await p.$eval('#shopify-section-drop .card__quick', q => q.textContent.trim() === 'Scegli la taglia +'), `[${name}] card prodotto: "Scegli la taglia +"`);
+    ok(!(await p.$eval('[data-shop-pill]', a => a.classList.contains('on'))), `[${name}] bottone Shop flottante: nascosto in cima alla pagina`);
+    { let seen = false; const H = await p.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 900; y < H && !seen; y += 150) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(260); seen = await p.$eval('[data-shop-pill]', a => a.classList.contains('on') && a.getAttribute('href') === '/collections/all'); }
+      ok(seen, `[${name}] bottone Shop flottante: compare scorrendo`); }
+    ok(!!(await p.$('[data-tb=vscroll]')) && (await p.$$('.reel [data-bub]')).length === 8 && !(await p.$('.vbig')), `[${name}] video grande: stile camcorder con 8 fumetti a rotazione, nessun box a film; Cadillac di nuovo in home`);
+    await p.waitForTimeout(1200);
+    await p.$eval('#shopify-section-manifesto', el => scrollTo({ top: el.offsetTop, behavior: 'instant' })); await p.waitForTimeout(700);
+    ok(!(await p.$eval('[data-shop-pill]', a => a.classList.contains('on'))), `[${name}] bottone Shop flottante: non copre gli sticker del manifesto`);
+    if (name === 'mob') {
+      ok(await p.$eval('[data-tb=manifesto]', m => { const t = m.querySelector('.mani__txt').getBoundingClientRect(), r = m.getBoundingClientRect(); return [...m.querySelectorAll('.stk')].every(s => { const b = s.getBoundingClientRect(); return b.left >= r.left - 1 && b.right <= r.right + 1 && (b.bottom <= t.top + 6 || b.top >= t.bottom - 6); }); }), `[${name}] manifesto: sticker dentro lo schermo e mai sopra il testo`);
+      ok(await p.$eval('[data-tb=manifesto]', m => m.offsetHeight < innerHeight * 1.05), `[${name}] manifesto: sezione non più lunga di uno schermo`);
+    }
+    await p.$eval('#shopify-section-drop .grid', el => scrollTo({ top: el.getBoundingClientRect().top + scrollY - 100, behavior: 'instant' })); await p.waitForTimeout(700);
+    ok(!(await p.$eval('[data-shop-pill]', a => a.classList.contains('on'))), `[${name}] bottone Shop flottante: si toglie sopra la griglia prodotti`);
+    ok(!(await p.$('[data-tb=customizer]')) && !(await p.$('[data-tb=plate]')), `[${name}] niente prodotti custom online`);
+    await p.$eval('[data-tb=lift]', el => scrollTo({ top: el.offsetTop + (el.offsetHeight - innerHeight) * 0.35, behavior: 'instant' })); await p.waitForTimeout(1500);
+    ok(await p.$eval('[data-tb=lift]', el => el.classList.contains('lift--pin')) && (await p.$eval('[data-lift-track]', t => new DOMMatrix(getComputedStyle(t).transform).m41)) < 1000, `[${name}] seggiovia: il cavo scorre con lo scroll`);
+    ok(await p.$$eval('[data-lift-c]', c => c.filter(x => x.classList.contains('on')).length === 1) && await p.$eval('[data-lift-cable] line', l => +l.getAttribute('x2') > 300), `[${name}] seggiovia: una sola cabina attiva, cavo disegnato`);
+    ok(await p.$eval('[data-lift-c].on .lift__bub', b => getComputedStyle(b).opacity > 0.9 && b.textContent.trim().length > 3), `[${name}] seggiovia: il fumetto della cabina attiva compare`);
+    ok(await p.$$eval('[data-lift-c]', cs => cs.every(c => { const b = c.querySelector('.lift__card').getBoundingClientRect(); return b.width > 100 && b.width < innerWidth * 0.6; })), `[${name}] seggiovia: video piccoli, mai a schermo intero`);
+    if (await p.evaluate(() => document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"'))) {
+      await p.waitForTimeout(1200);
+      ok(await p.$eval('[data-lift-c].on video', v => !v.paused), `[${name}] seggiovia: il video attivo parte da solo`);
+    }
+    ok((await p.textContent('[data-lift-alt]')).trim().length === 4, `[${name}] seggiovia: contatore quota`);
+    await shot('skilift');
+    await shot('cadillac');
+    ok(!(await p.$('[data-tb=mxs]')), `[${name}] home: niente Storia in moto (minigioco tolto)`);
+    // crew wall: polaroids slide with the scroll, open big, step with the arrows
+    await p.$eval('[data-tb=crew]', el => scrollTo({ top: el.offsetTop - innerHeight * 0.6, behavior: 'instant' })); await p.waitForTimeout(700);
+    const cw1 = await p.$eval('[data-crew-row]', r => r.style.transform);
+    await p.$eval('[data-tb=crew]', el => scrollTo({ top: el.offsetTop + el.offsetHeight * 0.4, behavior: 'instant' })); await p.waitForTimeout(700);
+    const cw2 = await p.$eval('[data-crew-row]', r => r.style.transform);
+    ok((await p.$$('[data-tb=crew] .pol img')).length === 20 && (await p.$$('[data-tb=crew] .crew__stk')).length === 2 && cw1 !== cw2, `[${name}] foto della crew: 20 polaroid + 2 adesivi, le file scorrono con lo scroll`);
+    await shot('crew');
+    await p.$eval('[data-tb=crew] [data-pol]', b => b.click()); await p.waitForTimeout(600);
+    const lb1 = await p.$eval('[data-crew-lb]', d => ({ open: d.open, src: d.querySelector('[data-lb-img]').getAttribute('src'), cap: d.querySelector('[data-lb-cap]').textContent }));
+    await p.keyboard.press('ArrowRight'); await p.waitForTimeout(300);
+    const lb2 = await p.$eval('[data-lb-cap]', c => c.textContent);
+    await shot('crew-lightbox');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    ok(lb1.open && lb1.src.includes('tb-snow-7402.jpg') && lb1.cap === 'La crew, tutta' && lb2 === 'Tutta una ruota' && !(await p.$eval('[data-crew-lb]', d => d.open)), `[${name}] foto della crew: apertura grande, freccia avanti, Esc chiude`);
+    await p.$eval('#shopify-section-manifesto', el => el.scrollIntoView()); await p.waitForTimeout(300);
+    await p.$eval('#shopify-section-drop', el => el.scrollIntoView()); await p.waitForTimeout(900);
+    ok(await p.$$eval('#shopify-section-drop .sec__title.split-in .ch', x => x.length) > 3, `[${name}] titoli animati lettera per lettera`);
+    // quick view + add
+    await p.$eval('#shopify-section-drop .card[data-quick]', el => el.scrollIntoView()); await p.waitForTimeout(400);
+    await p.click('#shopify-section-drop .card[data-quick]'); await p.waitForTimeout(900);
+    ok(await p.$eval('#modal', m => m.classList.contains('on')), `[${name}] vista rapida aperta`);
+    await p.click('#modal .size[data-v="L"]'); await p.waitForTimeout(200);
+    await shot('quick');
+    await p.click('#modal [data-add]'); await p.waitForTimeout(900);
+    ok(await p.$eval('#CartDrawer', d => d.classList.contains('on')), `[${name}] aggiunto → carrello laterale aperto`);
+    ok((await p.textContent('#CartDrawer')).includes('MERDE X'), `[${name}] carrello contiene la maglia`);
+    await shot('drawer');
+    // reload persists
+    await p.goto(BASE + '/collections/all'); await p.waitForTimeout(900);
+    ok((await p.textContent('[data-cart-count]')).trim() === '1', `[${name}] carrello persistente dopo navigazione (bag 1)`);
+    await shot('collection');
+    // product page add with size
+    await p.goto(BASE + '/products/cross-merde-62-bluette-giallo'); await p.waitForTimeout(900);
+    ok(await p.$eval('.pdp__legal', e => /IVA inclusa/.test(e.textContent) && /Garanzia legale 24 mesi/.test(e.textContent) && !!e.querySelector('a[href="/policies/refund-policy"]') && !!e.querySelector('a[href="/policies/shipping-policy"]')), `[${name}] pagina prodotto: IVA inclusa, spedizione, reso 14 giorni e garanzia legale con i link alle policy`);
+    if (name === 'mob') {
+      ok(!(await p.$eval('[data-pbar]', b => b.classList.contains('on'))), `[${name}] pagina prodotto: all'apertura la barra fissa non copre nome e prezzo`);
+      await p.$eval('[data-product-form]', f => scrollTo({ top: f.getBoundingClientRect().bottom + scrollY + 60, behavior: 'instant' })); await p.waitForTimeout(800);
+      ok(await p.$eval('[data-pbar]', b => b.classList.contains('on') && getComputedStyle(b).visibility === 'visible'), `[${name}] pagina prodotto: barra "Aggiungi alla bag" fissa in basso dopo aver superato il bottone`);
+      await p.$eval('[data-product-form]', f => f.scrollIntoView({ block: 'center' })); await p.waitForTimeout(800);
+      ok(!(await p.$eval('[data-pbar]', b => b.classList.contains('on'))), `[${name}] pagina prodotto: la barra si toglie quando il bottone vero è a schermo`);
+      await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(500);
+    } else ok(await p.$eval('[data-pbar]', b => getComputedStyle(b).display === 'none'), `[${name}] pagina prodotto: niente barra fissa su desktop`);
+    ok(await p.$$eval('.pdp__slide img', x => x.length === 2 && x[0].complete && x[0].naturalWidth > 0), `[${name}] pagina prodotto: foto fronte e retro della still life`);
+    ok(await p.$eval('.size[data-v="XXL"]', b => b.classList.contains('na')), `[${name}] pagina prodotto: taglia sold out barrata`);
+    await p.click('.pdp .size[data-v="M"]'); await p.click('.pdp [data-add]'); await p.waitForTimeout(900);
+    ok((await p.textContent('[data-cart-count]')).trim() === '2', `[${name}] pagina prodotto: aggiunto (bag 2)`);
+    await p.keyboard.press('Escape'); await shot('product');
+    // chi siamo: brand text line by line, from the story button on the home
+    await p.goto(BASE + '/'); await p.waitForTimeout(2200);
+    if (name === 'mob') {
+      await p.tap('[data-menu-toggle]'); await p.waitForTimeout(700);
+      const open = await p.$eval('#MobileMenu', m => m.classList.contains('open'));
+      await p.tap('[data-menu-toggle]'); await p.waitForTimeout(700);
+      ok(open && !(await p.$eval('#MobileMenu', m => m.classList.contains('open'))) && (await p.textContent('[data-menu-toggle]')).trim() === 'Menu', `[${name}] menu mobile: si apre e si richiude dallo stesso bottone (Menu / Chiudi)`);
+    }
+    ok(await p.$eval('[data-tb=story] .story__link', a => a.getAttribute('href')) === '/pages/chi-siamo', `[${name}] home: "La nostra storia" porta a Chi siamo`);
+    await p.goto(BASE + '/pages/chi-siamo'); await p.waitForTimeout(1800);
+    const ab = await p.evaluate(() => ({ lines: document.querySelectorAll('.ab__l').length, pics: document.querySelectorAll('.ab__pic img').length, first: document.querySelector('.ab__l').textContent, last: [...document.querySelectorAll('.ab__l')].pop().textContent.replace(/\s+/g, ' '), tape: !!document.querySelector('.ab__tape'), video: !!document.querySelector('[data-tb=story] video') }));
+    ok(ab.lines === 13 && ab.pics === 2 && ab.first === "Prima c'erano gli amici." && ab.last === 'È uno stile di vita.' && (await p.textContent('.ab__l--center')).trim() === 'Team Butti non è un brand.' && ab.tape && ab.video, `[${name}] Chi siamo: testo del brand a righe (13), chiude con "Team Butti non è un brand. È uno stile di vita." + 2 foto + nastro + video`);
+    await p.$eval('.ab__l:nth-of-type(7)', el => el.scrollIntoView({ block: 'center' })); await p.waitForTimeout(2000);
+    ok(await p.$eval('.ab__l:nth-of-type(7)', el => el.classList.contains('in') && el.querySelectorAll('.w').length > 3 && getComputedStyle(el.querySelector('.w > span')).transform === 'none'), `[${name}] Chi siamo: le parole salgono una dopo l'altra con lo scroll`);
+    const last = await p.$('.ab__l--center');
+    await last.scrollIntoViewIfNeeded(); await p.waitForTimeout(2200);
+    ok(await last.evaluate(el => el.querySelector('s').textContent === 'brand' && getComputedStyle(el.querySelector('s'), '::after').transform !== 'none' && getComputedStyle(el.nextElementSibling.querySelector('em')).backgroundSize.startsWith('100%')), `[${name}] Chi siamo: "brand" barrato a pennarello, "stile di vita" evidenziato`);
+    await p.$eval('[data-tb=ranch] [data-ranch-map]', el => scrollTo({ top: el.getBoundingClientRect().top + scrollY - 40, behavior: 'instant' })); await p.waitForTimeout(1800);
+    const rn = await p.evaluate(() => ({ km: +document.querySelector('[data-ranch-km]').textContent, on: document.querySelectorAll('[data-tb=ranch] [data-stop].is-on').length, all: document.querySelectorAll('[data-tb=ranch] [data-stop]').length, facts: document.querySelector('.ranch__facts').textContent }));
+    ok(rn.km >= 385 && rn.on === rn.all && rn.facts.includes('1.276'), `[${name}] Chi siamo: Il Ranch a Chianni, la strada fino a Milano si disegna con lo scroll (km ${rn.km}, tappe ${rn.on}/${rn.all})`);
+    await shot('ranch');
+    ok((await p.$$('[data-tb=mix] .mix__row')).length === 5 && (await p.$$('[data-tb=mix] .mix__pic img')).length === 5, `[${name}] Chi siamo: "Tutto può entrarci" con 5 parole e foto`);
+    await shot('chi-siamo');
+    // cart page: update + checkout
+    await p.goto(BASE + '/cart'); await p.waitForTimeout(1000);
+    ok(await p.$$eval('.cart-page .ln', x => x.length) === 2, `[${name}] pagina carrello: 2 righe`);
+    await shot('cart');
+    await p.click('.cart-page [name=checkout]'); await p.waitForTimeout(400);
+    ok(await p.$eval('.demo-checkout', o => o.classList.contains('on')), `[${name}] checkout: schermata demo`);
+    await p.click('.demo-checkout button');
+    await p.click('.cart-page a[href^="/cart/change"]'); await p.waitForTimeout(800);
+    ok(await p.$$eval('.cart-page .ln', x => x.length) === 1, `[${name}] pagina carrello: rimozione riga`);
+    // (the archive page is not part of the Drop Snow theme: no link points to it)
+    // contact page
+    await p.goto(BASE + '/pages/contact'); await p.waitForTimeout(800);
+    const ct = await p.evaluate(() => ({ t: document.querySelector('.ct__t').textContent.trim(), cards: [...document.querySelectorAll('.ct__card')].map(c => c.getAttribute('href') || ''), faq: document.querySelectorAll('.ct__faq details').length, topics: document.querySelectorAll('.ct__topics input').length, form: !!document.querySelector('#ContactForm textarea[required]') }));
+    ok(ct.t === 'Scrivici' && ct.cards.includes('mailto:info@teambutti.com') && ct.cards.includes('https://www.instagram.com/team_butti/') && ct.faq === 5 && ct.topics === 5 && ct.form, `[${name}] Contatti: email fradel@, Instagram, resi, 5 domande, modulo con argomento`);
+    await shot('contatti');
+    // search
+    await p.goto(BASE + '/search?q=hockey'); await p.waitForTimeout(1000);
+    ok(await p.$$eval('.grid .card', x => x.length) === 8 && await p.$$eval('.grid .card img', x => x.length) >= 8, `[${name}] ricerca "hockey": 8 maglie hockey con foto (con la Merde X bianco/rosso/blu sold out)`);
+    // 404 + password
+    const before = errs.length;
+    await p.goto(BASE + '/pagina-che-non-esiste'); await p.waitForTimeout(500);
+    errs.splice(before);
+    ok((await p.textContent('body')).includes('404'), `[${name}] 404 a tema`);
+    await p.goto(BASE + '/password'); await p.waitForTimeout(800); await shot('password');
+    ok(errs.length === 0, `[${name}] nessun errore JS ` + JSON.stringify(errs.slice(0, 3)));
+    const ow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    ok(ow <= 0, `[${name}] nessuno scroll orizzontale`);
+    await ctx.close();
+  }
+  await b.close();
+})();
