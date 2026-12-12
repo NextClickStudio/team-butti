@@ -613,7 +613,7 @@
       "settings": {
         "title": "Drop",
         "title_outline": "Snow",
-        "limit": 9,
+        "limit": 12,
         "show_tabs": false,
         "link_label": "Vedi tutto il drop →",
         "collection": "drop-snow",
