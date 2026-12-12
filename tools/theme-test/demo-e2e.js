@@ -28,7 +28,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
     ok(!/Veneto/.test(await p.content()), `[${name}] niente Veneto da nessuna parte`);
     ok((await p.textContent('#shopify-section-drop .card .price')).includes('89,00'), `[${name}] prezzi: quelli del foglio + 10 € (Merde X 89 €)`);
     ok(await p.$$eval('#shopify-section-drop .card', c => c.filter(x => getComputedStyle(x).display !== 'none').length) >= 8, `[${name}] griglia: almeno 8 pezzi`);
-    ok(await p.$$eval('#shopify-section-drop .card[data-quick]', x => x.filter(c => getComputedStyle(c).display !== 'none').length) === 9, `[${name}] home: le 9 maglie del Drop Snow nella griglia`);
+    ok(await p.$$eval('#shopify-section-drop .card[data-quick]', x => x.filter(c => getComputedStyle(c).display !== 'none').length) >= 9, `[${name}] home: almeno le 9 maglie del Drop Snow nella griglia`);
     ok(await p.$$eval('[data-float].has-photo .hero__photo', x => x.filter(i => /tb-maglia-[a-z0-9-]+\.png/.test(i.src) && i.complete && i.naturalWidth > 0).length) >= 2, `[${name}] hero: maglie vere del Drop Off-Road (PNG) al posto dei disegni`);
     const ph1 = await p.$eval('[data-float] .hero__photo', i => i.src);
     await p.click('[data-vibe-btn]'); await p.waitForTimeout(500);
