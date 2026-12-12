@@ -345,3 +345,7 @@ Il disegno delle maglie è lo stesso file (`assets/tb-jersey.js`) usato dalla pr
 - Video "Sotto la jeep" (funivia) sostituito con la nuova versione senza logo CapCut (720×1280, 3,6 MB).
 - Fix iPhone con "Riduci movimento" attivo (layout senza animazioni della funivia): le montagne coprivano le cabine; ora le cabine stanno sopra e i cartelli si leggono.
 - Il tema 2.8.x si sblocca da solo il 12 dicembre alle 16:20 ("Sblocco del drop"): si può pubblicare subito, mostra il countdown e le maglie oscurate fino all'ora del lancio. Per sbloccarlo prima basta svuotare quel campo.
+
+## Novità v2.8.3
+- Funivia: il primo video (snowboard, "Send it") ora è l'ultimo della fila.
+- Nuovo prodotto "Portachiavi Team Butti" (15 €) nella collezione Drop Snow; oscurato con il countdown come le maglie finché il drop è bloccato.
