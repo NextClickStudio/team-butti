@@ -29,7 +29,7 @@
     "demo": "Demo · collega una collezione",
     "details": "Dettagli",
     "full_details": "Tutti i dettagli",
-    "card_cta": "Scegli la taglia +",
+    "card_cta": "Vedi il pezzo +",
     "taxes_included": "IVA inclusa.",
     "shipping": "Spedizione calcolata al checkout.",
     "shipping_html": "<a href=\"{{ url }}\">Spedizione</a> calcolata al checkout.",

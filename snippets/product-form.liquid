@@ -6,7 +6,7 @@
   </script>
   {%- unless product.has_only_default_variant -%}
     {%- for option in product.options_with_values -%}
-      <div class="pform__opt" data-opt>
+      <div class="pform__opt" data-opt{% if product.variants.size == 1 %} hidden style="display:none"{% endif %}>
         <p class="label">{{ option.name | escape }}</p>
         <div class="sizes">
           {%- for value in option.values -%}
