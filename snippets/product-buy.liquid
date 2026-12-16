@@ -20,12 +20,20 @@
       assign lock_on = true
     endif
   endif
+  assign late_on = false
+  if product.tags contains 'sblocco-18' and settings.lock2_until != blank
+    assign late_end = settings.lock2_until | date: '%s' | plus: 0
+    assign late_now = 'now' | date: '%s' | plus: 0
+    if late_now < late_end
+      assign late_on = true
+    endif
+  endif
 -%}
-{%- if lock_on -%}
+{%- if lock_on or late_on -%}
   <div class="lockbox">
     <b class="lockbox__t d">Non ancora in vendita</b>
-    {% render 'lock-count', kind: 'big' %}
-    <p class="lockbox__p">Il drop si apre {{ settings.lock_label | escape }}. Tieni d'occhio Instagram.</p>
+    {% if late_on and lock_on == false %}{% render 'lock-count', kind: 'big', until: settings.lock2_until, label: settings.lock2_label %}{% else %}{% render 'lock-count', kind: 'big' %}{% endif %}
+    <p class="lockbox__p">Il drop si apre {% if late_on and lock_on == false %}{{ settings.lock2_label | escape }}{% else %}{{ settings.lock_label | escape }}{% endif %}. Tieni d'occhio Instagram.</p>
   </div>
 {%- else -%}
   {% render 'product-form', product: product %}

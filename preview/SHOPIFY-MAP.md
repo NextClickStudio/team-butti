@@ -333,6 +333,10 @@ Il disegno delle maglie è lo stesso file (`assets/tb-jersey.js`) usato dalla pr
 4. Testi definitivi (manifesto, spedizioni, resi, guida taglie).
 5. Prossime date di drop/market.
 
+## Novità v2.9.0 (secondo sblocco, 18 dicembre)
+- Tag `sblocco-18` su un prodotto: resta oscurato (glitch, nome e prezzo coperti) con il countdown sopra, non cliccabile, finché non arriva la data in Theme settings → Sblocco del drop (`lock2_until`, 18 dicembre 16:20). Allo scadere si apre da solo. Gli altri prodotti non cambiano.
+- Nuovi: X Merde Hockey (3 colori), Toyoda Hockey Tee, Helmet Beanie.
+
 ## Novità v2.8.4
 - Scheda prodotto: tolto il box giallo dell'archivio. Niente selettore taglia sui prodotti a taglia unica; sulle foto "Vedi il pezzo +". Titoli su più righe con più spazio. Leash da collo con foto senza sfondo bianco.
 

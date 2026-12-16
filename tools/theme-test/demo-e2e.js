@@ -46,7 +46,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
     ok(await p.$$eval('.ftr__pol a', x => ['/policies/terms-of-service', '/policies/refund-policy', '/policies/shipping-policy', '/policies/privacy-policy', '/policies/contact-information', '/pages/cookie-policy'].every(h => x.some(a => a.getAttribute('href') === h))), `[${name}] footer: link a condizioni, recesso, spedizioni, privacy, info legali e cookie policy`);
     ok(await p.$$eval('.nl-note', x => x.length > 0 && x.every(n => n.querySelector('a[href="/policies/privacy-policy"]'))), `[${name}] newsletter: avviso privacy con link all'informativa`);
     ok(await p.$$eval('.nl button', x => x.every(b => getComputedStyle(b).backgroundColor !== getComputedStyle(b.querySelector('span')).color)), `[${name}] newsletter: testo del pulsante leggibile`);
-    ok(await p.$eval('#shopify-section-drop .card__quick', q => q.textContent.trim() === 'Scegli la taglia +'), `[${name}] card prodotto: "Scegli la taglia +"`);
+    ok(await p.$eval('#shopify-section-drop .card__quick', q => q.textContent.trim() === 'Vedi il pezzo +'), `[${name}] card prodotto: "Vedi il pezzo +"`);
     ok(!(await p.$eval('[data-shop-pill]', a => a.classList.contains('on'))), `[${name}] bottone Shop flottante: nascosto in cima alla pagina`);
     { let seen = false; const H = await p.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 900; y < H && !seen; y += 150) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(260); seen = await p.$eval('[data-shop-pill]', a => a.classList.contains('on') && a.getAttribute('href') === '/collections/all'); }

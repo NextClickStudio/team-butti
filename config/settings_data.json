@@ -6,7 +6,9 @@
       "drop_a_collection": "drop-snow",
       "gtm_id": "GTM-KCQMJ3CH",
       "lock_until": "2026-12-12T16:20:00+01:00",
-      "lock_label": "il 12 dicembre alle 16:20"
+      "lock_label": "il 12 dicembre alle 16:20",
+      "lock2_until": "2026-12-18T16:20:00+01:00",
+      "lock2_label": "il 18 dicembre alle 16:20"
     }
   }
 }

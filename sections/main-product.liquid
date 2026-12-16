@@ -7,6 +7,17 @@
       assign lock_on = true
     endif
   endif
+  assign late_on = false
+  if product.tags contains 'sblocco-18' and settings.lock2_until != blank
+    assign late_end = settings.lock2_until | date: '%s' | plus: 0
+    assign late_now = 'now' | date: '%s' | plus: 0
+    if late_now < late_end
+      assign late_on = true
+    endif
+  endif
+  if late_on
+    assign lock_on = true
+  endif
 -%}
 
 {%- if lock_on and request.design_mode == false -%}
@@ -80,10 +91,10 @@
     </div>
   </div>
   {%- assign current = product.selected_or_first_available_variant -%}
-  <div class="pbar" data-pbar aria-hidden="true">
+  {%- unless late_on -%}<div class="pbar" data-pbar aria-hidden="true">
     <div class="pbar__i"><b>{{ product.title | escape }}</b><span data-pbar-price>{%- if current.price > 0 -%}{{ current.price | money }}{%- endif -%}</span></div>
     <button type="button" class="btn btn--pink pbar__btn" data-pbar-btn tabindex="-1">{{ 'products.add' | t }}</button>
-  </div>
+  </div>{%- endunless -%}
 </section>
 
 {% schema %}
