@@ -1568,3 +1568,7 @@ a:hover .dt__s,.sec__title:hover .dt__s{animation-duration:.6s}
 .lift:not(.lift--pin) .lift__peaks{height:clamp(150px,34vw,260px);z-index:1}
 .lift:not(.lift--pin) .lift__ly{left:-20%}
 .lift:not(.lift--pin) .lift__tag{margin-bottom:6px}
+
+/* v2.8.4: titoli di prodotto su piu righe (scheda e anteprima): respiro tra una riga e l'altra */
+.modal__t{line-height:1.04}
+.modal__t,.pdp__info .modal__t{padding-bottom:.08em}

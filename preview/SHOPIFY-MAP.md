@@ -333,6 +333,9 @@ Il disegno delle maglie è lo stesso file (`assets/tb-jersey.js`) usato dalla pr
 4. Testi definitivi (manifesto, spedizioni, resi, guida taglie).
 5. Prossime date di drop/market.
 
+## Novità v2.8.4
+- Scheda prodotto: tolto il box giallo dell'archivio. Niente selettore taglia sui prodotti a taglia unica; sulle foto "Vedi il pezzo +". Titoli su più righe con più spazio. Leash da collo con foto senza sfondo bianco.
+
 ## Novità v2.8 (drop bloccato)
 - Fino al 12 dicembre alle 16:20 (Impostazioni tema → "Sblocco del drop") le maglie sono visibili solo come sagome sfocate e scure con glitch, nomi e prezzi coperti, nessun hover né flip, schede non apribili, carrello chiuso. Su ogni maglia c'è lo sticker countdown. Allo scadere il sito si sblocca da solo.
 - Mobile: cabine "Sali con noi" più compatte (cartelli, quota e pulsante non si sovrappongono), sticker del video più piccoli e mai sopra i fumetti in arrivo, sole della Cadillac sotto al testo.
