@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" data-jersey-style="{{ settings.jersey_style | default: 'flat' }}" data-img-fit="{{ settings.product_image_fit | default: 'contain' }}"{% if settings.page_transitions %} data-transitions{% endif %}{% if settings.magnetic_buttons %} data-magnetic{% endif %}{% if settings.split_titles %} data-split-titles{% endif %}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_paper }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- else -%}
+      <link rel="icon" type="image/png" href="{{ 'tb-favicon.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'tb-apple-touch-icon.png' | asset_url }}">
+    {%- endif -%}
+    <title>
+      {{- page_title | escape -}}
+      {%- if current_page != 1 %} – {{ 'general.page' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} – {{ shop.name | escape }}{% endunless -%}
+    </title>
+    {%- liquid
+      comment
+        meta description: the page's own, else the shop's (Online Store > Preferences), else a default for the home page
+      endcomment
+      assign meta_d = page_description | default: shop.description
+      if meta_d == blank and request.page_type == 'index'
+        assign meta_d = 'Team Butti: maglie da hockey e motocross, longsleeve, felpe e accessori. Da Chianni a Milano, pezzi contati. Spedizione gratis in Italia sopra 100 €.'
+      endif
+    -%}
+    {%- if meta_d != blank -%}
+      <meta name="description" content="{{ meta_d | escape }}">
+    {%- endif -%}
+    {% render 'meta-tags' %}
+    {% render 'structured-data' %}
+    {{ 'anton.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {% render 'css-variables' %}
+{%- liquid
+  assign lock_on = false
+  if settings.lock_until != blank
+    assign lock_end = settings.lock_until | date: '%s' | plus: 0
+    assign lock_now = 'now' | date: '%s' | plus: 0
+    if lock_now < lock_end
+      assign lock_on = true
+    endif
+  endif
+-%}
+    <script>
+      window.TB = {
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }}
+        },
+        cartDrawer: {{ settings.cart_drawer | json }},
+        lock: {{ lock_on | json }},
+        snowfall: {{ settings.snowfall | json }},
+        strings: {
+          add: {{ 'products.add' | t | json }},
+          soldOut: {{ 'products.sold_out' | t | json }},
+          unavailable: {{ 'products.unavailable' | t | json }},
+          chooseSize: {{ 'products.choose_size' | t | json }},
+          joined: {{ 'newsletter.success' | t | json }},
+          menu: {{ 'general.menu' | t | json }},
+          close: {{ 'general.close' | t | json }},
+          setupProduct: {{ 'customizer.setup' | t | json }},
+          today: {{ 'countdown.today' | t | json }},
+          daysShort: {{ 'countdown.days_short' | t | json }}
+        }
+      };
+    </script>
+    <script src="{{ 'tb-jersey.js' | asset_url }}" defer></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {{ content_for_header }}
+    {% render 'gtm' %}
+  </head>
+
+  <body class="template-{{ template.name }}{% if lock_on %} is-locked{% endif %}{% if settings.grain %} has-grain{% endif %}">
+    <a class="skip-link" href="#main">{{ 'general.skip' | t }}</a>
+    {%- if settings.loader and template.name == 'index' -%}
+      {%- comment -%}
+        The Team Butti snowboarder (snippets/snow-rider.liquid) rides a snow park track (kicker, jump with a flip, landing, finish arch)
+        drawn by theme.js, throws powder and the snow cloud covers everything, then settles on the page.
+      {%- endcomment -%}
+      <div class="loader" id="loader" aria-hidden="true">
+        <div class="loader__flakes"></div>
+        <div class="loader__pano">
+          <svg class="pano" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path class="pano__far" d="M0 140L90 70L150 110L250 40L330 105L420 60L520 120L640 30L740 100L840 55L940 115L1050 45L1160 110L1260 65L1360 105L1440 80V220H0Z"/><path class="pano__mid" d="M0 180L120 120L210 160L330 100L440 165L580 110L700 170L840 120L980 172L1120 112L1250 168L1360 130L1440 160V220H0Z"/></svg>
+        </div>
+        <svg class="loader__scene" data-lscene focusable="false"></svg>
+        <div class="loader__in">{% render 'badge' %}</div>
+        <div class="loader__bike" data-lbike>{% render 'snow-rider' %}</div>
+        <div class="loader__fx" data-lsand></div>
+        <div class="loader__cloud"></div>
+      </div>
+      {%- if settings.loader_once -%}
+        <script>try { if (sessionStorage.getItem('tb-loader')) document.getElementById('loader').remove(); } catch (e) {}</script>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if settings.custom_cursor -%}<div class="cur" id="cur" aria-hidden="true"></div>{%- endif -%}
+
+    {% sections 'header-group' %}
+
+    <main id="main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- if settings.cart_drawer and lock_on == false -%}
+      <div class="ov" id="ov"></div>
+      {% section 'cart-drawer' %}
+      <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="{{ 'products.quick_view' | t }}" aria-hidden="true" inert></div>
+    {%- endif -%}
+    {%- if settings.shop_pill and settings.shop_pill_label != blank -%}
+      {%- case template.name -%}
+        {%- when 'index', 'page' -%}{% render 'shop-pill' %}
+      {%- endcase -%}
+    {%- endif -%}
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    {%- if settings.page_transitions -%}<div class="wipe" id="wipe" aria-hidden="true"><span class="d">{{ settings.badge_text | default: 'Team|Butti' | replace: '|', ' ' | escape }}</span></div>{%- endif -%}
+  </body>
+</html>

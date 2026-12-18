@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-archive", "settings": { "back_label": "Vai al Drop Snow →", "back_link": "/collections/drop-snow" } }
+  },
+  "order": ["main"]
+}
