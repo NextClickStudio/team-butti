@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Team Butti",
-    "theme_version": "2.9.0",
+    "theme_version": "2.9.1",
     "theme_author": "Team Butti",
     "theme_documentation_url": "https://www.instagram.com/team_butti/",
     "theme_support_url": "https://www.instagram.com/team_butti/"
@@ -209,7 +209,7 @@
         "type": "text",
         "id": "lock2_label",
         "label": "Testo della data (secondo sblocco)",
-        "default": "il 18 dicembre alle 16:20"
+        "default": "il 19 dicembre alle 16:20"
       }
     ]
   },
